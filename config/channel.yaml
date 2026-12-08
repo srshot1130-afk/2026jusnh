@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────
+# 채널 설정 — "예시값"이라고 적힌 항목은 직접 수정하세요.
+# 모든 부서(에이전트)가 작업 전에 이 파일을 먼저 읽습니다.
+# ─────────────────────────────────────────────
+channel:
+  name: "채널명 미정"                 # 예시값
+  topic: "직장인 생활 꿀팁"            # 예시값
+  target: "25~40세 직장인"             # 예시값
+  tone: "친한 선배가 말해주는 느낌"     # 예시값
+  language: ko
+  avoid_topics:                        # 다루지 않을 주제(정치, 특정 기업 비방 등)
+    - 정치·종교 논쟁
+    - 특정 개인·기업 비방
+    - 의료·투자 단정 조언
+
+video:
+  min_sec: 30
+  max_sec: 50
+  width: 1080
+  height: 1920
+  fps: 30
+
+schedule:
+  uploads_per_week: 3                  # 예시값
+  timezone: Asia/Seoul
+  preferred_slots: ["화 19:30", "목 12:10", "토 09:40"]   # 마케팅팀 제안의 출발점
+
+brand:                                 # thumbnail-style 스킬이 이 값만 사용
+  colors:
+    primary: "#1F3A5F"                 # 남색 — 배경/띠
+    accent:  "#FFB703"                 # 머스터드 — 강조 단어 1개
+    base:    "#F4EFE6"                 # 미색 — 밝은 배경
+    text:    "#141414"
+  fonts:
+    title: "Black Han Sans"            # OFL 무료 폰트. assets/fonts/ 에 두면 우선 사용
+    body:  "Noto Sans KR"
+
+adapters:                              # 외부 서비스 교체 지점 (3단계에서 구현)
+  tts: none                            # none = 자막만 / 이후 다른 TTS 어댑터로 교체
+  image: solid                         # solid = 단색 배경+문구 / local = assets/images 사용
+  renderer: ffmpeg                     # ffmpeg | remotion
+
+upload:
+  require_confirm: true                # --confirm 없으면 업로드하지 않음
+  default_privacy: private

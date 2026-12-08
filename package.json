@@ -1,0 +1,13 @@
+{
+  "name": "shorts-team",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude Code 서브에이전트로 만든 유튜브 쇼츠 제작팀 + 픽셀 사무실 시각화",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "event": "node scripts/event.mjs",
+    "job": "node scripts/job.mjs",
+    "score": "python3 scripts/ai_score.py"
+  }
+}
