@@ -21,9 +21,9 @@ video:
   fps: 30
 
 schedule:
-  uploads_per_week: 3                  # 예시값
+  uploads_per_week: 1                  # 주 1편 (늘릴 때 숫자만 변경)
   timezone: Asia/Seoul
-  preferred_slots: ["화 19:30", "목 12:10", "토 09:40"]   # 마케팅팀 제안의 출발점
+  preferred_slots: ["목 19:30"]        # 마케팅팀 제안의 출발점 (예시값)
 
 brand:                                 # thumbnail-style 스킬이 이 값만 사용
   colors:
