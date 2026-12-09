@@ -91,7 +91,7 @@ body{font-family:P,sans-serif;color:${p.text};background:${p.base};position:rela
 
 function header(v, ch, onBlue) {
   if (v.header === false) return '';
-  return `<div class="hd ${onBlue ? 'on-blue' : ''}"><div class="brand">${ch.logo ? `<span style="background:#fff;border-radius:18px;padding:10px 22px;display:flex"><img src="${ch.logo}" alt="" style="height:52px;width:auto"></span>` : esc(ch.name)}</div>${ch.series ? `<div class="tag">${esc(ch.series)}</div>` : ''}</div>`;
+  return `<div class="hd ${onBlue ? 'on-blue' : ''}"><div class="brand">${ch.logo ? `<span style="background:#fff;border-radius:18px;padding:10px 24px 10px 18px;display:flex;align-items:center;gap:12px;color:inherit"><img src="${ch.logo}" alt="" style="height:52px;width:auto">${esc(ch.name)}</span>` : esc(ch.name)}</div>${ch.series ? `<div class="tag">${esc(ch.series)}</div>` : ''}</div>`;
 }
 const decoLight = (p) => `<div class="blob" style="width:620px;height:620px;right:-260px;top:-200px;background:${p.lightgreen}1f"></div>
 <div class="blob" style="width:520px;height:520px;left:-240px;bottom:180px;background:${p.accent}26"></div>`;

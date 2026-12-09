@@ -27,7 +27,7 @@ body{font-family:P,sans-serif;color:${p.navy};word-break:keep-all;letter-spacing
 .pill{font-weight:700;font-size:34px;color:${p.primary};padding:12px 30px;border-radius:999px;
   background:#ffffff8f;border:2px solid #ffffffd9;box-shadow:0 10px 30px ${p.primary}1f;backdrop-filter:blur(14px)}
 .pill.name{font-weight:800;color:${p.navy}}
-.pill.logo{background:#fff;padding:14px 30px;display:flex;align-items:center}.pill.logo img{height:64px;width:auto;display:block}
+.pill.logo{background:#fff;padding:12px 32px 12px 24px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:40px;color:${p.navy}}.pill.logo img{height:58px;width:auto;display:block}
 .c{position:absolute;left:70px;right:70px;text-align:center}
 .fit{white-space:nowrap}
 .big{font-weight:900;color:${p.primary};line-height:1.02}
@@ -61,16 +61,16 @@ body{font-family:P,sans-serif;color:${p.navy};word-break:keep-all;letter-spacing
 /* 파란 화면(teaser·thumb) */
 .deep{background:linear-gradient(180deg,#3C82E3 0%,${p.primary} 45%,${p.navy} 100%)}
 .deep .ring{border-color:#ffffff26;box-shadow:inset 0 0 120px #ffffff26}
-.deep .pill{background:#ffffff26;border-color:#ffffff59;color:#fff}.deep .pill.logo{background:#fff}.deep .pill.name{color:#fff}
+.deep .pill{background:#ffffff26;border-color:#ffffff59;color:#fff}.deep .pill.logo{background:#fff;color:${p.navy}}.deep .pill.name{color:#fff}
 .deep .l{font-weight:900;color:#fff;line-height:1.22}
 .deep .cap{color:#D6E6FF}
 .chip{display:inline-block;font-weight:800;font-size:46px;padding:14px 36px;border-radius:999px;background:${p.accent};color:${p.navy}}
 `;
 }
 
-// 로고: channel.yaml brand.logo(조합 공식 로고 파일)가 있으면 이름 대신 흰 바탕 위에 원본 그대로(변형·재색칠 없이) 넣는다
+// 로고: channel.yaml brand.logo(조합 공식 심벌 파일)가 있으면 흰 바탕 위에 원본 그대로(변형·재색칠 없이) 넣고 조합명을 옆에 쓴다
 const header = (v, ch) => (v.header === false ? '' :
-  `<div class="hd">${ch.logo ? `<span class="pill logo"><img src="${ch.logo}" alt=""></span>` : `<span class="pill name">${esc(ch.name)}</span>`}${ch.series ? `<span class="pill">${esc(ch.series)}</span>` : ''}</div>`);
+  `<div class="hd">${ch.logo ? `<span class="pill logo"><img src="${ch.logo}" alt="">${esc(ch.name)}</span>` : `<span class="pill name">${esc(ch.name)}</span>`}${ch.series ? `<span class="pill">${esc(ch.series)}</span>` : ''}</div>`);
 
 /** 가운데 장식: 유리 카드 3장. labels 가 있으면 카드 제목으로, on 번째 카드만 밝게 */
 function cluster(top, { labels = [], on = -1 } = {}) {
@@ -113,7 +113,7 @@ ${v.sub ? `<div class="cap">${esc(v.sub)}</div>` : ''}</div></body>`;
       break;
     case 'teaser':
       body = `<body class="deep"><div class="ring"></div>${header(v, ch)}
-<div class="c" style="top:620px">${ch.logo ? `<div style="margin:-200px auto 90px;display:inline-block;background:#fff;border-radius:36px;padding:34px 56px;box-shadow:0 30px 70px #00000033"><img src="${ch.logo}" alt="" style="height:120px;width:auto;display:block"></div><br>` : ''}${v.chip ? `<span class="chip">${esc(v.chip)}</span>` : ''}
+<div class="c" style="top:620px">${ch.logo ? `<div style="margin:-220px auto 90px;display:inline-flex;align-items:center;gap:26px;background:#fff;border-radius:40px;padding:30px 54px 30px 44px;box-shadow:0 30px 70px #00000033;font-weight:900;font-size:76px;color:${p.navy}"><img src="${ch.logo}" alt="" style="height:120px;width:auto;display:block">${esc(ch.name)}</div><br>` : ''}${v.chip ? `<span class="chip">${esc(v.chip)}</span>` : ''}
 ${lines.map((l) => `<div class="l fit" style="font-size:96px;margin-top:30px">${esc(l)}</div>`).join('')}
 ${v.sub ? `<div class="cap" style="margin-top:30px">${esc(v.sub)}</div>` : ''}</div></body>`;
       break;
