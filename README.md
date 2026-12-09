@@ -147,6 +147,8 @@ npm run office:export -- 261209-01    # 특정 작업만
 | image | `solid` (기본) | 단색 배경 + 글자 카드 |
 | | `local` | storyboard 의 `visual.image` (assets/images/…) 사용, 출처·라이선스는 storyboard.assets 에 기록 |
 | renderer | `ffmpeg` | Remotion 은 미구현 |
+| card | `html` (기본) | 농협 색 카드 디자인. 장면을 HTML 카드(hook·stat·text·list·teaser)로 그려 Playwright(Chromium)로 PNG 를 찍은 뒤 FFmpeg 로 잇습니다. `npm i -D playwright && npx playwright install chromium` 필요 |
+| | `drawtext` | 예전 방식(단색 배경 + 큰 글자). Playwright 가 없는 PC 용 |
 
 다른 TTS·이미지 생성 서비스는 `scripts/adapters/tts|image/` 에 같은 인터페이스로 파일을 추가하고 `ADAPTERS` 에 등록하면 됩니다. 키는 `.env` 에 둡니다. 실사형 AI 합성 이미지를 쓰면 storyboard `ai_generated_visuals: true` 로 표시되고, 업로드 시 YouTube 합성 콘텐츠 표시(`containsSyntheticMedia`)에 반영됩니다.
 
@@ -159,13 +161,14 @@ npm run office:export -- 261209-01    # 특정 작업만
 | `.claude/settings.json`, `.claude/hooks/` | 이벤트 자동 기록, AI 티 자동 검사 |
 | `config/` | channel.yaml, banned_phrases.txt, quality.json |
 | `scripts/` | job.mjs(작업·반려·정리), event.mjs, ai_score.py, render.mjs, thumbnail.mjs, upload.mjs, adapters/ |
-| `assets/fonts/` | Black Han Sans, Pretendard (OFL, 라이선스 파일 포함) |
+| `assets/fonts/` | Black Han Sans, Pretendard Medium~Black (OFL, 라이선스 파일 포함) |
 | `viz/` | 사무실 서버·데모·화면 |
 | `tests/` | `npm test` |
 | `work/`, `output/`, `state/` | 작업물·완성본·이벤트 기록 (커밋 제외) |
 
 ## 10. 알려진 제한
 
+- 브랜드 색(`channel.yaml` brand.colors)은 농협 계열사 공개 CI 값으로 넣은 임시값입니다. 농협중앙회 CI 가이드 원본 값을 받으면 이 파일만 바꾸면 카드·썸네일·자막 상자 색이 모두 바뀝니다.
 - 음성(TTS) 기본값이 없어 자막 영상입니다. 음성을 넣으려면 TTS 어댑터를 연결합니다.
 - 기획·검수팀의 사실 확인은 웹 검색에 의존합니다. 실행 환경에서 공공기관 사이트 접속이 막히면 검색 결과 발췌로만 확인하므로, 게시 전에 운영자가 원문을 직접 확인해야 합니다.
 - 서브에이전트는 다른 서브에이전트를 부를 수 없어, 부서 호출은 메인 세션이 `/produce` 절차에 따라 진행합니다.

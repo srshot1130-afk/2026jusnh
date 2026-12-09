@@ -12,6 +12,7 @@ import { loadChannel, loadEnv } from './lib/config.mjs';
 import { headline, subline, channelTag, color, hex0x, ffPath, FONTS_DIR } from './lib/card.mjs';
 import { getTTS } from './adapters/tts/index.mjs';
 import { getImageAdapter } from './adapters/image/index.mjs';
+import { renderCards } from './lib/cards.mjs';
 
 const id = process.argv[2] || currentJob();
 if (!id) { console.error('사용법: node scripts/render.mjs <id>'); process.exit(1); }
@@ -51,6 +52,18 @@ if (!scenes.length) { console.error('storyboard.scenes 가 비어 있습니다.'
 const total = +(sb.duration || scenes[scenes.length - 1].end).toFixed(2);
 log('장면 클립 만드는 중', `${scenes.length}컷 · ${total}초`);
 
+// 카드 디자인(html): 글자 장면은 HTML 카드 PNG 로 미리 그려 둔다. image/split 장면은 예전 방식
+const cardMode = adapters.card || 'html';
+const cardChannel = { name: ch.channel?.name, series: sb.style?.series_tag };
+const cardPng = new Map();
+if (cardMode === 'html') {
+  const items = scenes.map((scene, i) => ({ scene, i })).filter(({ scene }) => !['image', 'split'].includes(scene.visual?.type))
+    .map(({ scene, i }) => ({ visual: scene.visual, out: path.join(rdir, `card_s${String(i + 1).padStart(2, '0')}.png`), i }));
+  log('카드 그리는 중', `${items.length}장`);
+  await renderCards(items, { palette, channel: cardChannel, tmpDir: path.join(rdir, 'cards'), width: W, height: H });
+  items.forEach((it) => cardPng.set(it.i, it.out));
+}
+
 const linesOf = (v) => (Array.isArray(v?.lines) ? v.lines : String(v?.headline || '').split('\n')).map((s) => s.trim()).filter(Boolean);
 const list = [];
 scenes.forEach((scene, i) => {
@@ -74,6 +87,20 @@ scenes.forEach((scene, i) => {
     chain.push(`[1:v]scale=${W}:${ih}:force_original_aspect_ratio=increase,crop=${W}:${ih},setsar=1[img]`);
     chain.push(`[0:v][img]overlay=0:${Math.round(H * 0.5)}[bgimg]`);
     base = '[bgimg]';
+  }
+  if (cardPng.has(i)) {
+    // 카드 PNG + 살짝 다가가는 움직임(3%), 화면 가운데 기준.
+    // 예전 방식(scale eval=frame + crop)은 크기가 2px 단위로만 바뀌어 6프레임마다 툭툭 끊기고,
+    // crop 위치가 첫 프레임에서 고정돼 왼쪽 위 기준으로 커지며 카드가 오른쪽 아래(자막 쪽)로 밀렸다.
+    // → PNG 한 장을 4배로 키운 뒤 zoompan 으로 1/4px 단위 가운데 확대(프레임마다 매끄럽게).
+    const nf = Math.max(1, Math.round(dur * FPS));
+    const SS = 4;
+    const zoom = `scale=${W * SS}:${H * SS}:flags=lanczos,zoompan=z='1+0.03*on/${nf}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=${nf}:s=${W}x${H}:fps=${FPS},setsar=1,format=yuv420p`;
+    const out = `${tag}.mp4`;
+    ff(['-i', path.basename(cardPng.get(i)), '-vf', zoom, '-frames:v', String(nf), '-r', String(FPS),
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', out], `장면 ${i + 1}`);
+    list.push(`file '${out}'`);
+    return;
   }
   const lines = linesOf(v);
   const y = type === 'split' ? 440 : lines.length >= 3 ? 500 : 560;
@@ -116,6 +143,8 @@ const assTime = (t) => {
 };
 const assText = (t) => t.replace(/[{}]/g, '').replace(/\\/g, '＼').replace(/\s*(?:\/|<br\s*\/?>)\s*/g, '\\N');
 const subs = subtitleRows();
+const assColor = (hex, alpha = '00') => { const h = String(hex).replace('#', ''); return `&H${alpha}${h.slice(4, 6)}${h.slice(2, 4)}${h.slice(0, 2)}`.toUpperCase(); };
+const subBox = assColor(palette.navy || palette.primary || '#121212', '10');
 const ass = `[Script Info]
 ScriptType: v4.00+
 PlayResX: ${W}
@@ -125,7 +154,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Pretendard,70,&H00FFFFFF,&H00FFFFFF,&H40121212,&H00000000,-1,0,0,0,100,100,0,0,3,20,0,2,90,90,470,1
+Style: Sub,Pretendard,68,&H00FFFFFF,&H00FFFFFF,${subBox},&H00000000,-1,0,0,0,100,100,0,0,3,22,0,2,90,90,440,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -170,7 +199,7 @@ const logFile = path.join(dir, 'edit_log.md');
 if (!fs.existsSync(logFile)) fs.writeFileSync(logFile, `# 편집 기록 — ${id}\n`);
 const stamp = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short' }).format(new Date());
 fs.appendFileSync(logFile,
-  `\n## 렌더 ${stamp}\n- 렌더러: ffmpeg / 이미지: ${imageAdapter.name} / 음성: ${audioNote}\n- 결과: ${vs.width}x${vs.height}, ${dur}초, 장면 ${scenes.length}컷, 자막 ${subs.length}줄\n- 검증: 해상도 ${checks.resolution ? '통과' : '미달'}, 길이 ${checks.duration ? '통과' : `미달(${ch.video.min_sec}~${ch.video.max_sec}초)`}, 오디오 트랙 ${checks.audio ? '있음' : '없음'}\n`);
+  `\n## 렌더 ${stamp}\n- 렌더러: ffmpeg / 카드: ${cardMode} / 이미지: ${imageAdapter.name} / 음성: ${audioNote}\n- 결과: ${vs.width}x${vs.height}, ${dur}초, 장면 ${scenes.length}컷, 자막 ${subs.length}줄\n- 검증: 해상도 ${checks.resolution ? '통과' : '미달'}, 길이 ${checks.duration ? '통과' : `미달(${ch.video.min_sec}~${ch.video.max_sec}초)`}, 오디오 트랙 ${checks.audio ? '있음' : '없음'}\n`);
 log('video.mp4 저장', `${vs.width}x${vs.height} · ${dur}초${report.ok ? '' : ' · 검증 미달'}`);
 console.log(JSON.stringify(report, null, 2));
 process.exit(report.ok ? 0 : 2);

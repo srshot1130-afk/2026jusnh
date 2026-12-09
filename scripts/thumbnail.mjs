@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 디자인팀 도구: storyboard.json 의 thumbnail 항목 → work/{id}/thumbnail.png (1080x1920)
 //   node scripts/thumbnail.mjs [id]
-// storyboard.thumbnail = { "lines": ["줄1","줄2"], "emphasis": "강조할 줄", "sub": "보조 문구", "bg": "primary" }
+// storyboard.thumbnail = { "lines": ["줄1","줄2"], "emphasis": "강조할 줄", "sub": "보조 문구", "chip": "시리즈 1편", "bg": "primary" }
 // 규칙은 thumbnail-style 스킬: 큰 문구 y 350~800 왼쪽 정렬, 강조색 1곳, 폰트 2종
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { WORK_DIR, currentJob, appendEvent } from './lib/events.mjs';
 import { loadChannel } from './lib/config.mjs';
 import { headline, subline, channelTag, color, hex0x } from './lib/card.mjs';
+import { renderCards } from './lib/cards.mjs';
 
 const id = process.argv[2] || currentJob();
 if (!id) { console.error('사용법: node scripts/thumbnail.mjs <id>'); process.exit(1); }
@@ -25,6 +26,16 @@ if (!lines.length) { console.error('storyboard.thumbnail.lines 가 없습니다.
 const longest = Math.max(...lines.map((l) => [...l].length));
 if (longest > 12) console.warn(`경고: 썸네일 한 줄이 ${longest}자입니다 (권장 8자 안팎, 최대 12자).`);
 
+if ((ch.adapters?.card || 'html') === 'html') {
+  // 카드 디자인: layout thumb (파란 바탕 + 노란 강조 + 아래 띠)
+  const tmpHtml = path.join(dir, '_render_thumb');
+  await renderCards([{ visual: { layout: 'thumb', ...th, lines }, out: path.join(dir, 'thumbnail.png') }],
+    { palette, channel: { name: ch.channel?.name, series: sb.style?.series_tag }, tmpDir: tmpHtml, width: W, height: H });
+  fs.rmSync(tmpHtml, { recursive: true, force: true });
+  try { appendEvent({ agent: 'designer', status: 'working', task: 'thumbnail.png 저장', note: lines.join(' / '), job: id }); } catch {}
+  console.log(path.join('work', id, 'thumbnail.png'));
+  process.exit(0);
+}
 const bg = color(th.bg || 'primary', palette);
 const tmp = path.join(dir, '_render_thumb');
 fs.mkdirSync(tmp, { recursive: true });

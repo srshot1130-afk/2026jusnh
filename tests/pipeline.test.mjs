@@ -102,3 +102,16 @@ test('업로드: --confirm 없으면 업로드하지 않는다', () => {
   fs.writeFileSync(path.join(out, 'status.json'), JSON.stringify({ id: 'x', status: '준법감시 확인 대기', needs_compliance: true }));
   assert.notEqual(run('scripts/upload.mjs', ['output/x', '--confirm']).status, 0);
 });
+
+test('카드 디자인: layout 별 HTML 생성, 글자 이스케이프, 팔레트 반영', async () => {
+  const { cardHtml } = await import('../scripts/lib/cards.mjs');
+  const p = { primary: '#005BC3', accent: '#FFB300', green: '#00AB39', lightgreen: '#62BD19', navy: '#0A2F66', base: '#EEF4FB', text: '#14213D' };
+  const ch = { name: '중울산농협', series: '1편' };
+  const stat = cardHtml({ layout: 'stat', label: '조합원', value: '??', unit: '명', step: '1/3', source: '출처: 공시' }, p, ch);
+  assert.match(stat, /class="chip lab">조합원</);
+  assert.equal((stat.match(/<i class="on">/g) || []).length, 1);
+  assert.match(stat, /#005BC3/);
+  const xss = cardHtml({ layout: 'text', lines: ['<b>&"'] }, p, ch);
+  assert.ok(xss.includes('&lt;b&gt;&amp;&quot;') && !xss.includes('<b>&"'));
+  for (const layout of ['hook', 'list', 'teaser', 'thumb']) assert.match(cardHtml({ layout, lines: ['가'] }, p, ch), new RegExp(`<body class="${layout}`));
+});

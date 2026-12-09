@@ -36,11 +36,16 @@ schedule:
 
 brand:                                 # thumbnail-style 스킬이 이 값만 사용
   colors:
-    # 임시값 — 농협 CI 가이드(전용 색상 코드) 확인 후 교체
-    primary: "#1F3A5F"                 # 배경/띠
-    accent:  "#FFB703"                 # 강조 단어 1개
-    base:    "#F4EFE6"                 # 밝은 배경
-    text:    "#141414"
+    # 농협 계열 브랜드 색 (임시) — NH농협손해보험 CI 공개값 기준. 농협중앙회 CI 가이드 원본 확인 후 교체
+    #   NH Blue  Pantone 2935C / RGB 0·91·195   NH Yellow Pantone 1235C / RGB 255·179·0
+    #   NH Green Pantone 354C  / RGB 0·171·57   NH Light Green Pantone 368C / RGB 98·189·25
+    primary: "#005BC3"                 # NH Blue — 큰 숫자·강조 배경
+    accent:  "#FFB300"                 # NH Yellow — 형광펜 강조 1곳
+    green:   "#00AB39"                 # NH Green — 항목 라벨
+    lightgreen: "#62BD19"              # NH Light Green — 장식
+    navy:    "#0A2F66"                 # 진한 파랑 — 자막 상자·본문
+    base:    "#EEF4FB"                 # 밝은 배경
+    text:    "#14213D"
   fonts:
     title: "Black Han Sans"            # OFL — assets/fonts/BlackHanSans-Regular.ttf
     body:  "Pretendard"                # OFL — assets/fonts/Pretendard-*.otf
@@ -49,6 +54,7 @@ adapters:                              # 외부 서비스 교체 지점 — scri
   tts: none                            # none = 자막만 | command = .env 의 TTS_COMMAND 실행
   image: solid                         # solid = 단색 배경+문구 / local = assets/images 사용
   renderer: ffmpeg                     # ffmpeg (remotion 은 미구현 — 필요 시 어댑터 추가)
+  card: html                           # html = 카드 디자인(Playwright 로 PNG) / drawtext = 글자만(예전 방식)
 
 upload:
   require_confirm: true                # --confirm 없으면 업로드하지 않음
