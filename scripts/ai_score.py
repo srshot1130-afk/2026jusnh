@@ -36,6 +36,9 @@ DETAIL_RE = re.compile(
     r"(?:월요일|화요일|수요일|목요일|금요일|토요일|일요일|출근길|퇴근길|점심|회식|탕비실|엘리베이터|지하철|버스|편의점|카페|회의실|모니터|키보드)"
 )
 SENT_SPLIT_RE = re.compile(r"(?<=[.?!…~])\s+|\n+")
+INLINE_NUM_RE = re.compile(r"(?:^|\s)[1-9][.)]\s")
+# 글말 접속사: 문장 첫머리에 반복되면 설명문(AI) 투로 들린다
+CONNECTORS = ("또한", "따라서", "그러므로", "게다가", "뿐만 아니라", "이처럼", "이렇듯", "더불어", "마지막으로", "결국")
 
 
 def load_quality() -> dict:
@@ -181,6 +184,30 @@ def analyze(text: str, kind: str, q: dict, banned: list[dict]) -> dict:
             add("length_variance", (lim["min_length_cv"] - cv) * w["low_length_variance"],
                 f"문장 길이가 비슷함 (변동계수 {cv:.2f} < {lim['min_length_cv']}) — 짧은 말·긴 말을 섞으세요")
 
+    # 4-1) 마지막 글자 쏠림 (해요체로 모든 문장이 '요'로 끝나는 경우)
+    if len(sents) >= 6:
+        lasts = [e[-1:] for e in endings if e]
+        if lasts:
+            top1 = max(set(lasts), key=lasts.count)
+            r1 = lasts.count(top1) / len(lasts)
+            if r1 > lim.get("final_char_ratio", 0.85):
+                add("final_char", (r1 - lim.get("final_char_ratio", 0.85)) * w.get("final_char_dominance", 100),
+                    f"문장 끝이 '{top1}'로만 끝남 ({r1:.0%}) — 명사로 끊기·되묻기·짧은 말로 섞으세요")
+
+    # 4-2) 합니다체 비율 (채널 톤이 해요체일 때)
+    if q.get("tone_style") == "haeyo" and len(sents) >= 5:
+        formal = sum(1 for e in endings if e in ("니다", "니까"))
+        fr = formal / len(sents)
+        if fr > lim.get("formal_ratio", 0.4):
+            add("formal", (fr - lim.get("formal_ratio", 0.4)) * w.get("formal_tone", 40),
+                f"합니다체 비율 {fr:.0%} — 채널 톤(해요체)보다 딱딱합니다")
+
+    # 4-3) 글말 접속사 반복
+    conn = [s for s in sents if s.lstrip("\"'“ ").startswith(CONNECTORS)]
+    if len(conn) >= 2:
+        add("connector", (len(conn) - 1) * w.get("connector", 6),
+            f"문장 첫머리 접속사 {len(conn)}회(또한·따라서·게다가 등) — 말할 때는 '근데', '그래서' 정도면 충분해요", conn[1])
+
     # 5) 느낌표·이모지·대괄호 제목
     excl = text.count("!") + text.count("！")
     if excl > lim["max_exclamations"]:
@@ -196,6 +223,9 @@ def analyze(text: str, kind: str, q: dict, banned: list[dict]) -> dict:
         for line in text.splitlines():
             if LIST_LINE_RE.match(line):
                 add("list", w["list_line"], "리스트 나열식 문장 — 말로 이어서 풀어 주세요", line)
+        inline = INLINE_NUM_RE.findall(text)
+        if len(inline) >= 2:
+            add("list", w["list_line"] * len(inline), f"문장 속 번호 나열 {len(inline)}개(1. 2. 3.) — 이야기 흐름으로 풀어 주세요")
 
     # 7) 구체 디테일
     if kind in ("script", "text") and len(sents) >= 3 and not DETAIL_RE.search(text):

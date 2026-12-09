@@ -115,6 +115,15 @@ switch (cmd) {
       console.log(JSON.stringify({ id, dept, count, max: MAX_REJ, escalated: true }));
       process.exit(3);
     }
+    j.status = '재작업중';
+    // 이미 정리된 이전 버전이 있으면 업로드되지 않도록 상태를 바꿔 둔다
+    if (j.output) {
+      const sf = path.join(ROOT, j.output, 'status.json');
+      if (fs.existsSync(sf)) {
+        const st = JSON.parse(fs.readFileSync(sf, 'utf8'));
+        if (!st.uploaded) fs.writeFileSync(sf, JSON.stringify({ ...st, status: '재작업중(이전 버전)', rejected_at: new Date().toISOString(), reason }, null, 2) + '\n');
+      }
+    }
     writeJob(j);
     console.log(JSON.stringify({ id, dept, count, max: MAX_REJ, escalated: false, archive: path.relative(ROOT, archive) }));
     break;

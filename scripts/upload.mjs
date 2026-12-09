@@ -50,6 +50,10 @@ console.log(`AI 표시   : ${body.status.containsSyntheticMedia ? '예 (합성 �
 console.log(`태그      : ${tags.join(', ')}`);
 
 if (status.uploaded?.videoId) { console.error(`이미 업로드된 편입니다: https://youtu.be/${status.uploaded.videoId}`); process.exit(1); }
+if (!['업로드 대기', '준법감시 확인 대기'].includes(status.status)) {
+  console.error(`\n업로드할 수 없는 상태입니다: ${status.status}`);
+  process.exit(1);
+}
 if (status.needs_compliance && !flag('compliance-ok')) {
   console.error('\n준법감시 확인 대기 편입니다. 심의를 마친 뒤 --compliance-ok 를 함께 붙여 실행하세요.');
   process.exit(1);

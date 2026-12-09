@@ -12,6 +12,7 @@
     "job": "node scripts/job.mjs",
     "score": "python3 scripts/ai_score.py",
     "office": "node viz/server.mjs",
-    "office:demo": "node viz/server.mjs --demo"
+    "office:demo": "node viz/server.mjs --demo",
+    "test": "node --test tests/pipeline.test.mjs && python3 -m unittest discover -s tests -p \"test_*.py\""
   }
 }
