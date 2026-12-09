@@ -89,7 +89,7 @@ body{font-family:P,sans-serif;color:${p.text};background:${p.base};position:rela
 
 function header(v, ch, onBlue) {
   if (v.header === false) return '';
-  return `<div class="hd ${onBlue ? 'on-blue' : ''}"><div class="brand"><span class="mark"></span>${esc(ch.name)}</div>${ch.series ? `<div class="tag">${esc(ch.series)}</div>` : ''}</div>`;
+  return `<div class="hd ${onBlue ? 'on-blue' : ''}"><div class="brand">${esc(ch.name)}</div>${ch.series ? `<div class="tag">${esc(ch.series)}</div>` : ''}</div>`;
 }
 const decoLight = (p) => `<div class="blob" style="width:620px;height:620px;right:-260px;top:-200px;background:${p.lightgreen}1f"></div>
 <div class="blob" style="width:520px;height:520px;left:-240px;bottom:180px;background:${p.accent}26"></div>`;
