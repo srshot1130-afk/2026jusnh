@@ -3,7 +3,7 @@
 //   node scripts/job.mjs new "<주제|auto>"      → 새 작업 id 출력, 현재 작업으로 지정
 //   node scripts/job.mjs use <id>                → 현재 작업 변경
 //   node scripts/job.mjs status [id]             → 진행 상황 JSON
-//   node scripts/job.mjs next [id]               → 다음에 일할 부서 이름 (없으면 finalize)
+//   node scripts/job.mjs next [id]               → 다음에 일할 부서 이름 (없으면 finalize, 운영자 확인 대기면 hold)
 //   node scripts/job.mjs reject <id> <부서> "<사유>"  → 반려 처리 (한도 초과 시 exit 3)
 //   node scripts/job.mjs finalize [id]           → output/{날짜}_{id}/ 로 정리, "업로드 대기"
 import fs from 'node:fs';
@@ -35,7 +35,7 @@ export function reviewVerdict(id) {
   const f = path.join(jobDir(id), 'review.md');
   if (!fs.existsSync(f)) return null;
   const t = fs.readFileSync(f, 'utf8');
-  const verdict = (t.match(/^verdict:\s*(approve|reject)/mi) || [])[1]?.toLowerCase() ?? null;
+  const verdict = (t.match(/^verdict:\s*(approve|reject|hold)/mi) || [])[1]?.toLowerCase() ?? null;
   const rejectTo = (t.match(/^reject_to:\s*([a-z]+)/mi) || [])[1] ?? null;
   return { verdict, rejectTo };
 }
@@ -49,6 +49,8 @@ function computeNext(id) {
   const r = reviewVerdict(id);
   if (r?.verdict === 'approve') return { next: 'finalize', missing: [] };
   if (r?.verdict === 'reject') return { next: 'reject', rejectTo: r.rejectTo, missing: [] };
+  // hold: 산출물은 갖춰졌지만 운영자 확인(미확인 수치 등)이 끝나야 다시 검수할 수 있는 상태
+  if (r?.verdict === 'hold') return { next: 'hold', missing: [] };
   return { next: 'reviewer', missing: ['review.md(verdict 없음)'] };
 }
 

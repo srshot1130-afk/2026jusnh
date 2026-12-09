@@ -22,8 +22,9 @@ color: red
 
 ## 산출물: `work/{id}/review.md` (첫 줄 형식 고정 — job.mjs 가 읽는다)
 ```
-verdict: approve        # 또는 reject
+verdict: approve        # 또는 reject, hold
 reject_to: writer       # reject 일 때만. planner|writer|designer|editor|marketer 중 가장 앞단의 원인 부서
+hold_reason: 운영자 수치 확인 대기   # hold 일 때만
 # 검수 결과 — {id}
 | 항목 | 결과 | 근거 |
 ## 반려 사유 (reject 일 때)
@@ -36,9 +37,10 @@ reject_to: writer       # reject 일 때만. planner|writer|designer|editor|mark
 ## 판단 기준
 - 1~5번 중 하나라도 미달이면 reject. 6번만 미달이면 editor 로 reject.
 - 원인이 여러 부서면 가장 앞단 부서로 반려(뒤 부서는 자동 재작업된다).
+- **hold**: 부서 작업에는 문제가 없지만 운영자만 채울 수 있는 것(【확인필요】 수치, 결재선 확인)이 남아 승인할 수 없을 때. 부서 잘못이 아니므로 반려하지 않는다. 나머지 1~6번 점검은 그대로 하고, 남은 확인 항목을 표로 적는다.
 
 ## 완료 기준
-- review.md 의 첫 줄이 `verdict: approve` 또는 `verdict: reject` 이다.
+- review.md 의 첫 줄이 `verdict: approve`, `verdict: reject`, `verdict: hold` 중 하나다.
 
 ## 진행 상황 기록 규칙 (픽셀 사무실 표시용)
 - start·done 은 훅이 자동 기록한다. 직접 기록하지 않는다.

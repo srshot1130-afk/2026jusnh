@@ -31,6 +31,17 @@ test('이어하기: 산출물 파일로 다음 부서를 정한다', () => {
   assert.equal(run('scripts/job.mjs', ['next']).stdout.trim(), 'reviewer');
 });
 
+test('보류(hold): 운영자 확인 대기면 next=hold, 정리는 거부, 반려 횟수 불변', () => {
+  const { dir, run } = sandbox();
+  const id = run('scripts/job.mjs', ['new', '시험']).stdout.trim();
+  touch(dir, id, ALL);
+  fs.writeFileSync(path.join(dir, 'work', id, 'review.md'), 'verdict: hold\nhold_reason: 운영자 수치 확인 대기\n');
+  assert.equal(run('scripts/job.mjs', ['next']).stdout.trim(), 'hold');
+  assert.notEqual(run('scripts/job.mjs', ['finalize']).status, 0);
+  const job = JSON.parse(fs.readFileSync(path.join(dir, 'work', id, 'job.json'), 'utf8'));
+  assert.deepEqual(job.rejections, {});
+});
+
 test('반려: 해당 부서부터 산출물을 보관하고 2회까지 허용, 3회째 중단(exit 3)', () => {
   const { dir, run } = sandbox();
   const id = run('scripts/job.mjs', ['new', '시험']).stdout.trim();

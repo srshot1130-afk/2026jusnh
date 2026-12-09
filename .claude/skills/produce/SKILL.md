@@ -25,6 +25,7 @@ allowed-tools: Bash(node scripts/*) Bash(python3 scripts/*) Bash(ffprobe *) Read
 | planner / writer / designer / editor / marketer / reviewer | 해당 서브에이전트 호출 |
 | `reject:<부서>` | 2. 반려 처리 |
 | `finalize` | 3. 마무리 |
+| `hold` | 멈추고 사용자에게 review.md 의 `hold_reason` 과 운영자 확인 목록을 보여 준다. 확인이 끝나면 운영자가 값을 반영하고 review.md 를 지운 뒤 다시 `/produce` 로 이어 간다(반려 횟수에 들어가지 않는다) |
 
 서브에이전트 호출 규칙
 - description: `<부서> — {id} <할 일>` (사무실 화면 말풍선에 그대로 보인다)
