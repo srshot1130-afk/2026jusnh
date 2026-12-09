@@ -54,7 +54,7 @@ log('장면 클립 만드는 중', `${scenes.length}컷 · ${total}초`);
 
 // 카드 디자인(html): 글자 장면은 HTML 카드 PNG 로 미리 그려 둔다. image/split 장면은 예전 방식
 const cardMode = adapters.card || 'html';
-const cardChannel = { name: ch.channel?.name, series: sb.style?.series_tag, theme: sb.style?.theme || ch.adapters?.card_theme || 'flat', cluster: sb.style?.cluster };
+const cardChannel = { name: ch.channel?.name, series: sb.style?.series_tag, theme: sb.style?.theme || ch.adapters?.card_theme || 'flat', cluster: sb.style?.cluster, logo: ch.brand?.logo };
 const cardPng = new Map();
 if (cardMode === 'html') {
   const items = scenes.map((scene, i) => ({ scene, i })).filter(({ scene }) => !['image', 'split'].includes(scene.visual?.type))

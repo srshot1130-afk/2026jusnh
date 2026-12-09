@@ -15,6 +15,7 @@ import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { FONTS_DIR } from './card.mjs';
 import { glassHtml } from './cards-glass.mjs';
+import { ROOT } from './events.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const font = (file) => pathToFileURL(path.join(FONTS_DIR, file)).href;
@@ -90,7 +91,7 @@ body{font-family:P,sans-serif;color:${p.text};background:${p.base};position:rela
 
 function header(v, ch, onBlue) {
   if (v.header === false) return '';
-  return `<div class="hd ${onBlue ? 'on-blue' : ''}"><div class="brand">${esc(ch.name)}</div>${ch.series ? `<div class="tag">${esc(ch.series)}</div>` : ''}</div>`;
+  return `<div class="hd ${onBlue ? 'on-blue' : ''}"><div class="brand">${ch.logo ? `<span style="background:#fff;border-radius:18px;padding:10px 22px;display:flex"><img src="${ch.logo}" alt="" style="height:52px;width:auto"></span>` : esc(ch.name)}</div>${ch.series ? `<div class="tag">${esc(ch.series)}</div>` : ''}</div>`;
 }
 const decoLight = (p) => `<div class="blob" style="width:620px;height:620px;right:-260px;top:-200px;background:${p.lightgreen}1f"></div>
 <div class="blob" style="width:520px;height:520px;left:-240px;bottom:180px;background:${p.accent}26"></div>`;
@@ -152,6 +153,12 @@ export function loadPlaywright() {
 
 /** items: [{ visual, out }] → 각 out 경로에 PNG 저장 */
 export async function renderCards(items, { palette, channel, tmpDir, width = 1080, height = 1920 }) {
+  // brand.logo: 프로젝트 기준 상대 경로 → file:// (파일이 없으면 로고 없이 채널명 글자)
+  if (channel?.logo && !/^file:/.test(channel.logo)) {
+    const abs = path.resolve(ROOT, channel.logo);
+    channel = { ...channel, logo: fs.existsSync(abs) ? pathToFileURL(abs).href : undefined };
+    if (!channel.logo) console.warn(`로고 파일이 없습니다: ${abs} — 채널명 글자로 대신합니다.`);
+  }
   const pw = loadPlaywright();
   if (!pw) throw new Error('playwright 가 없습니다. npm i -D playwright && npx playwright install chromium 후 다시 실행하거나 channel.yaml adapters.card 를 drawtext 로 두세요.');
   const { chromium } = pw;

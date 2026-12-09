@@ -46,6 +46,7 @@ brand:                                 # thumbnail-style 스킬이 이 값만 �
     navy:    "#0A2F66"                 # 진한 파랑 — 자막 상자·본문
     base:    "#EEF4FB"                 # 밝은 배경
     text:    "#14213D"
+  logo: assets/brand/logo.png           # 조합 공식 로고(CI 가이드 원본 파일, 투명 PNG). 없으면 채널명 글자로 대신
   fonts:
     title: "Black Han Sans"            # OFL — assets/fonts/BlackHanSans-Regular.ttf
     body:  "Pretendard"                # OFL — assets/fonts/Pretendard-*.otf

@@ -30,7 +30,7 @@ if ((ch.adapters?.card || 'html') === 'html') {
   // 카드 디자인: layout thumb (파란 바탕 + 노란 강조 + 아래 띠)
   const tmpHtml = path.join(dir, '_render_thumb');
   await renderCards([{ visual: { layout: 'thumb', ...th, lines }, out: path.join(dir, 'thumbnail.png') }],
-    { palette, channel: { name: ch.channel?.name, series: sb.style?.series_tag, theme: sb.style?.theme || ch.adapters?.card_theme || 'flat', cluster: sb.style?.cluster }, tmpDir: tmpHtml, width: W, height: H });
+    { palette, channel: { name: ch.channel?.name, series: sb.style?.series_tag, theme: sb.style?.theme || ch.adapters?.card_theme || 'flat', cluster: sb.style?.cluster, logo: ch.brand?.logo }, tmpDir: tmpHtml, width: W, height: H });
   fs.rmSync(tmpHtml, { recursive: true, force: true });
   try { appendEvent({ agent: 'designer', status: 'working', task: 'thumbnail.png 저장', note: lines.join(' / '), job: id }); } catch {}
   console.log(path.join('work', id, 'thumbnail.png'));

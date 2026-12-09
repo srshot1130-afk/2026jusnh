@@ -1,5 +1,5 @@
-// 카드 테마 "glass": 흰색→하늘색 그라데이션 + 반투명 유리 카드 + 광택 구슬 + 가운데 큰 숫자.
-// 운영자가 고른 참고 이미지의 분위기(유리 질감·단색 파랑 계열·중앙 정렬)를 농협 색으로 옮긴 것. 참고 이미지의 요소를 복제하지 않는다.
+// 카드 테마 "glass": 흰색→하늘색 그라데이션 + 반투명 유리 카드 + 가운데 큰 숫자 + (있으면) 조합 공식 로고.
+// 운영자가 고른 참고 이미지의 분위기(유리 질감·단색 파랑 계열·중앙 정렬)를 농협 색으로 옮긴 것. 구슬 장식은 운영자 의견으로 뺐다. 참고 이미지의 요소를 복제하지 않는다.
 // layout·필드는 cards.mjs 와 같다(hook·stat·text·list·teaser·thumb).
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -27,6 +27,7 @@ body{font-family:P,sans-serif;color:${p.navy};word-break:keep-all;letter-spacing
 .pill{font-weight:700;font-size:34px;color:${p.primary};padding:12px 30px;border-radius:999px;
   background:#ffffff8f;border:2px solid #ffffffd9;box-shadow:0 10px 30px ${p.primary}1f;backdrop-filter:blur(14px)}
 .pill.name{font-weight:800;color:${p.navy}}
+.pill.logo{background:#fff;padding:14px 30px;display:flex;align-items:center}.pill.logo img{height:64px;width:auto;display:block}
 .c{position:absolute;left:70px;right:70px;text-align:center}
 .fit{white-space:nowrap}
 .big{font-weight:900;color:${p.primary};line-height:1.02}
@@ -46,12 +47,6 @@ body{font-family:P,sans-serif;color:${p.navy};word-break:keep-all;letter-spacing
 .glass.on .t i{background:${p.accent}}
 .glass .bar{position:absolute;left:34px;right:34px;bottom:34px;height:14px;border-radius:7px;background:#ffffffb3}
 .glass .bar b{display:block;height:100%;border-radius:7px;background:${p.primary}66}
-/* 광택 구슬 */
-.orb{position:absolute;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%,${p.primary} 0%,#3C82E3 32%,#9EC1F0 62%,#EEF4FD 84%,#FFFFFF 100%);
-  border:6px solid #ffffffe6;box-shadow:0 40px 80px ${p.primary}40,inset 0 -20px 40px #ffffff80}
-.orb:after{content:'';position:absolute;left:14%;top:30%;width:7%;height:7%;border-radius:50%;background:#fff}
-.orb.g{background:radial-gradient(circle at 50% 50%,${p.green} 0%,${p.lightgreen} 40%,#D9F0C4 70%,#FFFFFF 100%)}
 .bust{position:absolute;left:50%;width:560px;height:640px;margin-left:-280px;border-radius:280px 280px 60px 60px;
   background:linear-gradient(180deg,#ffffffb3 0%,#ffffff33 100%);border:2px solid #ffffffcc;backdrop-filter:blur(10px)}
 /* 문장 카드 */
@@ -66,26 +61,26 @@ body{font-family:P,sans-serif;color:${p.navy};word-break:keep-all;letter-spacing
 /* 파란 화면(teaser·thumb) */
 .deep{background:linear-gradient(180deg,#3C82E3 0%,${p.primary} 45%,${p.navy} 100%)}
 .deep .ring{border-color:#ffffff26;box-shadow:inset 0 0 120px #ffffff26}
-.deep .pill{background:#ffffff26;border-color:#ffffff59;color:#fff}.deep .pill.name{color:#fff}
+.deep .pill{background:#ffffff26;border-color:#ffffff59;color:#fff}.deep .pill.logo{background:#fff}.deep .pill.name{color:#fff}
 .deep .l{font-weight:900;color:#fff;line-height:1.22}
 .deep .cap{color:#D6E6FF}
 .chip{display:inline-block;font-weight:800;font-size:46px;padding:14px 36px;border-radius:999px;background:${p.accent};color:${p.navy}}
 `;
 }
 
+// 로고: channel.yaml brand.logo(조합 공식 로고 파일)가 있으면 이름 대신 흰 바탕 위에 원본 그대로(변형·재색칠 없이) 넣는다
 const header = (v, ch) => (v.header === false ? '' :
-  `<div class="hd"><span class="pill name">${esc(ch.name)}</span>${ch.series ? `<span class="pill">${esc(ch.series)}</span>` : ''}</div>`);
+  `<div class="hd">${ch.logo ? `<span class="pill logo"><img src="${ch.logo}" alt=""></span>` : `<span class="pill name">${esc(ch.name)}</span>`}${ch.series ? `<span class="pill">${esc(ch.series)}</span>` : ''}</div>`);
 
-/** 가운데 장식: 유리 카드 3장 + 구슬. labels 가 있으면 카드 제목으로, on 번째 카드만 밝게 */
-function cluster(top, { labels = [], on = -1, orb = 300 } = {}) {
+/** 가운데 장식: 유리 카드 3장. labels 가 있으면 카드 제목으로, on 번째 카드만 밝게 */
+function cluster(top, { labels = [], on = -1 } = {}) {
   const L = labels.length ? labels : ['', '', ''];
   const card = (i, x, y, w, h, rot) => {
     const cls = on < 0 ? '' : i === on ? 'on' : 'dim';
     const t = L[i] ? `<div class="t"><i></i>${esc(L[i])}</div>` : '';
     return `<div class="glass ${cls}" style="left:${x}px;top:${top + y}px;width:${w}px;height:${h}px;transform:perspective(1200px) rotateY(${rot}deg)">${t}</div>`;
   };
-  return `${card(0, -40, 40, 420, 300, 16)}${card(2, 700, 60, 400, 290, -16)}${card(1, 300, 150, 480, 240, 0)}
-<div class="orb" style="left:${540 - orb / 2}px;top:${top - orb * 0.62}px;width:${orb}px;height:${orb}px"></div>`;
+  return `${card(0, -40, 40, 420, 300, 16)}${card(2, 700, 60, 400, 290, -16)}${card(1, 300, 150, 480, 240, 0)}`;
 }
 
 export function glassHtml(visual, p, ch) {
@@ -109,18 +104,16 @@ ${cluster(900, { labels, on })}</body>`;
 <div class="big fit" style="font-size:230px;margin-top:34px"><span class="hl">${esc(v.value)}</span>${v.unit ? `<small>${esc(v.unit)}</small>` : ''}</div>
 ${v.sub ? `<div class="cap" style="margin-top:22px">${esc(v.sub)}</div>` : ''}
 ${v.source ? `<div style="margin-top:26px"><span class="pill src">${esc(v.source)}</span></div>` : ''}</div>
-${cluster(1010, { labels, on, orb: 220 })}</body>`;
+${cluster(950, { labels, on })}</body>`;
       break;
     case 'list':
       body = `<body><div class="ring"></div>${header(v, ch)}
-<div class="orb" style="left:780px;top:300px;width:220px;height:220px"></div>
 <div class="c" style="top:500px">${lines.map((l, i) => `<div class="row fit ${v.emphasis && l === v.emphasis ? 'em' : ''}"><b>${i + 1}</b>${esc(l)}</div>`).join('')}
 ${v.sub ? `<div class="cap">${esc(v.sub)}</div>` : ''}</div></body>`;
       break;
     case 'teaser':
       body = `<body class="deep"><div class="ring"></div>${header(v, ch)}
-<div class="orb" style="left:390px;top:380px;width:300px;height:300px"></div>
-<div class="c" style="top:760px">${v.chip ? `<span class="chip">${esc(v.chip)}</span>` : ''}
+<div class="c" style="top:620px">${ch.logo ? `<div style="margin:-200px auto 90px;display:inline-block;background:#fff;border-radius:36px;padding:34px 56px;box-shadow:0 30px 70px #00000033"><img src="${ch.logo}" alt="" style="height:120px;width:auto;display:block"></div><br>` : ''}${v.chip ? `<span class="chip">${esc(v.chip)}</span>` : ''}
 ${lines.map((l) => `<div class="l fit" style="font-size:96px;margin-top:30px">${esc(l)}</div>`).join('')}
 ${v.sub ? `<div class="cap" style="margin-top:30px">${esc(v.sub)}</div>` : ''}</div></body>`;
       break;
@@ -129,12 +122,10 @@ ${v.sub ? `<div class="cap" style="margin-top:30px">${esc(v.sub)}</div>` : ''}</
 <div class="c" style="top:330px">${v.chip ? `<span class="lab" style="background:${p.primary}">${esc(v.chip)}</span>` : ''}
 ${lines.map((l) => `<div class="big fit" style="font-size:180px;margin-top:20px;color:${isEm(l) ? p.primary : p.navy}">${isEm(l) ? `<span class="hl">${esc(l)}</span>` : esc(l)}</div>`).join('')}
 ${v.sub ? `<div class="cap" style="margin-top:30px;font-weight:800;font-size:60px;color:${p.navy}">${esc(v.sub)}</div>` : ''}</div>
-${cluster(1180, { labels, on: -1, orb: 280 })}</body>`;
+${cluster(1180, { labels, on: -1 })}</body>`;
       break;
     default: {
       body = `<body><div class="ring"></div>${header(v, ch)}
-<div class="orb" style="left:770px;top:420px;width:230px;height:230px;z-index:2"></div>
-<div class="orb g" style="left:96px;top:1050px;width:120px;height:120px;z-index:2"></div>
 <div class="panel" style="top:560px">${lines.map((l) => `<div class="l fit">${isEm(l) ? `<span class="hl">${esc(l)}</span>` : esc(l)}</div>`).join('')}
 ${v.sub ? `<div class="cap">${esc(v.sub)}</div>` : ''}</div></body>`;
     }
