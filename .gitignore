@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+state/*
+!state/.gitkeep
+work/*
+!work/.gitkeep
+output/*
+!output/.gitkeep
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json

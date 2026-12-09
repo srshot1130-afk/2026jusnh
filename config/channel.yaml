@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────
+# 채널 설정 — "예시값"이라고 적힌 항목은 직접 수정하세요.
+# 모든 부서(에이전트)가 작업 전에 이 파일을 먼저 읽습니다.
+# ─────────────────────────────────────────────
+channel:
+  name: "중울산농협"
+  url: "https://www.youtube.com/@%EC%A4%91%EC%9A%B8%EC%82%B0%EB%86%8D%ED%98%91-r7l"
+  type: official                       # 기관 공식 채널 — 검수팀이 기관 기준(compliance)을 추가 적용
+  topic: "중울산농협 소식, 지역 농업·농산물, 생활 금융 상식, 행사 안내"   # 가정값 — 확인 후 수정
+  target: "전 연령대 — 조합원·지역 주민·농협 이용 고객 누구나"
+  tone: "동네 농협 직원이 창구에서 친절하게 설명해 주는 느낌. 정중하되 딱딱하지 않게"  # 가정값
+  language: ko
+  avoid_topics:
+    - 정치·종교 논쟁, 선거 관련 내용
+    - 특정 개인·기업 비방, 타 금융기관 비교·비하
+    - 수익률·금리 등을 보장하는 표현, 투자 권유
+    - 조합원·고객 개인정보가 드러나는 내용
+
+compliance:                            # 공식 채널 추가 기준 (내부 규정 확인 후 수정)
+  financial_ad_review: true            # 예금·대출·보험 등 금융상품이 나오면 준법감시(광고 심의) 확인 전 게시 금지
+  person_consent_required: true        # 조합원·직원·고객 얼굴·목소리·이름은 동의서 확보분만 사용
+  election_period_check: true          # 조합장 선거 등 선거 기간에는 홍보 제한 여부 확인
+  approval_line: "담당자 → 팀장 → (금융상품 포함 시) 준법감시 → 게시"   # 가정값
+
+video:
+  min_sec: 30
+  max_sec: 50
+  width: 1080
+  height: 1920
+  fps: 30
+
+schedule:
+  uploads_per_week: 1                  # 주 1편 (늘릴 때 숫자만 변경)
+  timezone: Asia/Seoul
+  preferred_slots: ["목 19:30"]        # 마케팅팀 제안의 출발점 (예시값)
+
+brand:                                 # thumbnail-style 스킬이 이 값만 사용
+  colors:
+    # 임시값 — 농협 CI 가이드(전용 색상 코드) 확인 후 교체
+    primary: "#1F3A5F"                 # 배경/띠
+    accent:  "#FFB703"                 # 강조 단어 1개
+    base:    "#F4EFE6"                 # 밝은 배경
+    text:    "#141414"
+  fonts:
+    title: "Black Han Sans"            # OFL — assets/fonts/BlackHanSans-Regular.ttf
+    body:  "Pretendard"                # OFL — assets/fonts/Pretendard-*.otf
+
+adapters:                              # 외부 서비스 교체 지점 — scripts/adapters/
+  tts: none                            # none = 자막만 | command = .env 의 TTS_COMMAND 실행
+  image: solid                         # solid = 단색 배경+문구 / local = assets/images 사용
+  renderer: ffmpeg                     # ffmpeg (remotion 은 미구현 — 필요 시 어댑터 추가)
+
+upload:
+  require_confirm: true                # --confirm 없으면 업로드하지 않음
+  default_privacy: private

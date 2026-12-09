@@ -1,0 +1,31 @@
+{
+  "ai_score_min": 75,
+  "max_rejections_per_dept": 2,
+  "script_sections": [
+    "훅",
+    "대본"
+  ],
+  "weights": {
+    "banned_hit": 10,
+    "ending_run3": 10,
+    "ending_dominance": 60,
+    "low_length_variance": 100,
+    "exclamation_over": 3,
+    "emoji_over": 5,
+    "bracket_title": 5,
+    "list_line": 5,
+    "no_detail": 10,
+    "final_char_dominance": 100,
+    "formal_tone": 40,
+    "connector": 6
+  },
+  "limits": {
+    "ending_dominance_ratio": 0.5,
+    "min_length_cv": 0.35,
+    "max_exclamations": 2,
+    "max_emojis": 1,
+    "final_char_ratio": 0.85,
+    "formal_ratio": 0.4
+  },
+  "tone_style": "haeyo"
+}
