@@ -32,6 +32,7 @@ color: yellow
 - visual.type: `text`(단색+큰 글자) | `image`(assets 이미지 전체+어둡게) | `split`(위 글자/아래 이미지). image·split 은 `visual.image: "assets/images/…"` 와 channel.yaml `adapters.image: local` 필요
 - visual.bg: 팔레트 이름(`primary`·`base`·`accent`) 또는 #hex. 장면마다 primary/base 를 번갈아 쓰면 리듬이 생긴다
 - visual.lines: 장면 큰 글자 1~3줄, 한 줄 8자 안팎. `emphasis` 는 강조할 **줄 전체**(그 줄만 강조색) — 강조 단어는 따로 한 줄로 뺀다
+- 제목 폰트(Black Han Sans)에는 ○·· 같은 일부 기호가 없어 빈 네모로 나온다. 큰 글자(lines)에는 한글·영문·숫자·기본 문장부호만 쓰고, 가림 표시는 "OO"처럼 영문으로 쓴다(하단 자막의 Pretendard 는 ○ 표시 가능)
 - visual.sub: 큰 글자 아래 보조 문구(선택, 18자 이내). 하단 자막은 script.md 자막 표가 자동으로 들어가므로 같은 말을 반복하지 않는다
 - 장면 시작·끝은 script.md 자막 표와 일치시킨다. 한 장면 1.2~4초.
 - 외부 이미지를 쓰면 `assets` 에 {path, source, license} 기록. 출처 불명 이미지는 쓰지 않는다.
