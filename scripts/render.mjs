@@ -165,8 +165,12 @@ const checks = {
   audio: !!as,
 };
 const report = { id, file: path.relative(ROOT, outFile), width: vs.width, height: vs.height, duration: dur, fps: vs.r_frame_rate, audio: as ? as.codec_name : null, scenes: scenes.length, subtitles: subs.length, checks, ok: Object.values(checks).every(Boolean) };
-fs.writeFileSync(path.join(dir, 'edit_log.md'),
-  `# 편집 기록 — ${id}\n- 렌더러: ffmpeg / 이미지: ${imageAdapter.name} / 음성: ${audioNote}\n- 결과: ${vs.width}x${vs.height}, ${dur}초, 장면 ${scenes.length}컷, 자막 ${subs.length}줄\n- 검증: 해상도 ${checks.resolution ? '통과' : '미달'}, 길이 ${checks.duration ? '통과' : `미달(${ch.video.min_sec}~${ch.video.max_sec}초)`}, 오디오 트랙 ${checks.audio ? '있음' : '없음'}\n`);
+// edit_log.md 는 덮어쓰지 않고 렌더할 때마다 이어 쓴다 (재작업 이력 보존)
+const logFile = path.join(dir, 'edit_log.md');
+if (!fs.existsSync(logFile)) fs.writeFileSync(logFile, `# 편집 기록 — ${id}\n`);
+const stamp = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short' }).format(new Date());
+fs.appendFileSync(logFile,
+  `\n## 렌더 ${stamp}\n- 렌더러: ffmpeg / 이미지: ${imageAdapter.name} / 음성: ${audioNote}\n- 결과: ${vs.width}x${vs.height}, ${dur}초, 장면 ${scenes.length}컷, 자막 ${subs.length}줄\n- 검증: 해상도 ${checks.resolution ? '통과' : '미달'}, 길이 ${checks.duration ? '통과' : `미달(${ch.video.min_sec}~${ch.video.max_sec}초)`}, 오디오 트랙 ${checks.audio ? '있음' : '없음'}\n`);
 log('video.mp4 저장', `${vs.width}x${vs.height} · ${dur}초${report.ok ? '' : ' · 검증 미달'}`);
 console.log(JSON.stringify(report, null, 2));
 process.exit(report.ok ? 0 : 2);
