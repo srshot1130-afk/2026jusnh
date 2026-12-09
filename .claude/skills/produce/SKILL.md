@@ -40,7 +40,7 @@ allowed-tools: Bash(node scripts/*) Bash(python3 scripts/*) Bash(ffprobe *) Read
 ## 3. 마무리
 1. `node scripts/job.mjs finalize {id}` → `output/{날짜}_{id}/`, 상태 "업로드 대기"
 2. 사용자에게 보고: 추천 제목, 영상 길이, AI 점수, 반려 이력, 출력 폴더 경로
-3. 업로드는 하지 않는다. 사용자가 확인 후 `node scripts/upload.mjs <폴더> --confirm` 으로만 업로드한다(3~4단계 구현).
+3. 업로드는 하지 않는다. 사용자가 확인 후 `node scripts/upload.mjs <폴더> --confirm` 으로만 업로드한다. 준법감시 확인 대기 편은 심의 후 `--compliance-ok` 도 필요하다.
 
 ## 원칙
 - 각 단계 산출물은 파일로 남는다. 중간에 끊겨도 `/produce resume {id}` 로 이어진다.

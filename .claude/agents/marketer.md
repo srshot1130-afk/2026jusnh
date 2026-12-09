@@ -19,7 +19,7 @@ color: pink
   "titles": ["추천안", "2안", "3안", "4안", "5안"],
   "recommended": 0,
   "description": "2~4문장. 첫 문장에 영상 핵심. 출처가 있으면 마지막 줄에 '참고: 기관명'",
-  "hashtags": ["#Shorts", "#직장인"],
+  "hashtags": ["#Shorts", "#중울산농협"],
   "upload_slot": { "day": "목", "time": "12:10", "reason": "점심시간 스크롤 구간" },
   "ai_disclosure": false,
   "sources": [{"name": "", "url": ""}]

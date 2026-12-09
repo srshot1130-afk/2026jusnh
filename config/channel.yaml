@@ -42,13 +42,13 @@ brand:                                 # thumbnail-style 스킬이 이 값만 �
     base:    "#F4EFE6"                 # 밝은 배경
     text:    "#141414"
   fonts:
-    title: "Black Han Sans"            # OFL 무료 폰트. assets/fonts/ 에 두면 우선 사용
-    body:  "Noto Sans KR"
+    title: "Black Han Sans"            # OFL — assets/fonts/BlackHanSans-Regular.ttf
+    body:  "Pretendard"                # OFL — assets/fonts/Pretendard-*.otf
 
-adapters:                              # 외부 서비스 교체 지점 (3단계에서 구현)
-  tts: none                            # none = 자막만 / 이후 다른 TTS 어댑터로 교체
+adapters:                              # 외부 서비스 교체 지점 — scripts/adapters/
+  tts: none                            # none = 자막만 | command = .env 의 TTS_COMMAND 실행
   image: solid                         # solid = 단색 배경+문구 / local = assets/images 사용
-  renderer: ffmpeg                     # ffmpeg | remotion
+  renderer: ffmpeg                     # ffmpeg (remotion 은 미구현 — 필요 시 어댑터 추가)
 
 upload:
   require_confirm: true                # --confirm 없으면 업로드하지 않음

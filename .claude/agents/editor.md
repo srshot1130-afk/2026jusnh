@@ -12,10 +12,12 @@ color: orange
 - 있으면 `work/{id}/narration.*` (TTS 어댑터 결과), `rework.md`
 
 ## 절차
-1. `node scripts/render.mjs {id}` 실행 (3단계에서 구현: 어댑터 선택 → 장면 이미지 → 자막 → 합치기)
-   - 기본값: TTS 없음(자막만), 단색/텍스트 정지 이미지 + 약한 줌 모션
-2. 검증: `ffprobe` 로 해상도 1080x1920, 길이 30~50초, 오디오 트랙 유무 확인
-3. 결과를 `work/{id}/edit_log.md` 에 3줄 이내로 남긴다(사용 어댑터, 길이, 특이사항)
+1. `node scripts/render.mjs {id}` 실행 — 어댑터 선택 → 장면 클립 → script.md 자막 표 번인 → 합치기 → ffprobe 검증 → edit_log.md 자동 기록
+   - 기본값: TTS 없음(무음 트랙 + 자막), 단색 글자 카드
+   - 종료 코드 2 = 규격 미달(길이·해상도). 원인이 스토리보드 시간이면 메모로 남기고 끝낸다(검수팀이 디자인팀으로 반려)
+2. 중간 프레임 2장을 뽑아 Read 로 확인한다: `ffmpeg -y -ss 2 -i work/{id}/video.mp4 -frames:v 1 work/{id}/_render/check1.png`
+   - 큰 글자와 하단 자막이 겹치거나 잘리면 render 를 고치지 말고 edit_log.md 에 "디자인 수정 필요"로 적는다
+3. edit_log.md 에 확인 결과 1줄을 덧붙인다
 
 ## 지켜야 할 것
 - 출처·라이선스가 확인되지 않은 음원·효과음·영상 클립은 넣지 않는다. 배경음이 없으면 없는 대로 둔다.
