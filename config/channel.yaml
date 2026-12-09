@@ -55,6 +55,7 @@ adapters:                              # 외부 서비스 교체 지점 — scri
   image: solid                         # solid = 단색 배경+문구 / local = assets/images 사용
   renderer: ffmpeg                     # ffmpeg (remotion 은 미구현 — 필요 시 어댑터 추가)
   card: html                           # html = 카드 디자인(Playwright 로 PNG) / drawtext = 글자만(예전 방식)
+  card_theme: glass                    # glass = 유리 카드·광택 구슬·하늘색 그라데이션 / flat = 흰 카드·단색
 
 upload:
   require_confirm: true                # --confirm 없으면 업로드하지 않음

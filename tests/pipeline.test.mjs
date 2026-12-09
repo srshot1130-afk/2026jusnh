@@ -115,3 +115,13 @@ test('카드 디자인: layout 별 HTML 생성, 글자 이스케이프, 팔레�
   assert.ok(xss.includes('&lt;b&gt;&amp;&quot;') && !xss.includes('<b>&"'));
   for (const layout of ['hook', 'list', 'teaser', 'thumb']) assert.match(cardHtml({ layout, lines: ['가'] }, p, ch), new RegExp(`<body class="${layout}`));
 });
+
+test('카드 디자인 glass 테마: 유리 카드 제목과 켜진 카드', async () => {
+  const { cardHtml } = await import('../scripts/lib/cards.mjs');
+  const p = { primary: '#005BC3', accent: '#FFB300', green: '#00AB39', lightgreen: '#62BD19', navy: '#0A2F66', base: '#EEF4FB', text: '#14213D' };
+  const ch = { name: '중울산농협', theme: 'glass', cluster: ['조합원', '사업장', '경제사업'] };
+  const html = cardHtml({ layout: 'stat', label: '경제사업 영업수익', value: '약 299억', unit: '원', step: '3/3' }, p, ch);
+  assert.match(html, /class="glass on"[^>]*><div class="t"><i><\/i>경제사업</);
+  assert.equal((html.match(/class="glass dim"/g) || []).length, 2);
+  assert.ok(!html.includes('class="bar"'));
+});

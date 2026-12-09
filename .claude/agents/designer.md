@@ -18,7 +18,7 @@ color: yellow
 ```json
 {
   "id": "{id}", "width": 1080, "height": 1920, "fps": 30, "duration": 40.0,
-  "style": { "series_tag": "2025 숫자로 보면 · 1편" },
+  "style": { "series_tag": "2025 숫자로 보면 · 1편", "theme": "glass", "cluster": ["조합원", "사업장", "경제사업"] },
   "thumbnail": { "chip": "시리즈 1편", "lines": ["2025년", "숫자로 보면"], "emphasis": "숫자로 보면", "sub": "중울산농협 이야기" },
   "scenes": [
     { "no": 1, "start": 0.0, "end": 2.6, "subtitle": "…",
@@ -30,6 +30,9 @@ color: yellow
   "ai_generated_visuals": false, "assets": []
 }
 ```
+- `style.theme`: `glass`(기본, channel.yaml `adapters.card_theme`) = 흰색→하늘색 그라데이션·반투명 유리 카드·광택 구슬·가운데 정렬 / `flat` = 흰 카드·단색 배경. 운영자가 고른 참고 이미지(유리 질감 금융 포스터)의 분위기를 농협 색으로 옮긴 것이다.
+- `style.cluster`: glass 테마의 유리 카드 3장 제목(시리즈 숫자 항목). stat 장면의 `step` 번째 카드가 밝게 켜진다. 유리 카드에 막대·그래프처럼 **데이터로 오해될 장식을 넣지 않는다**.
+
 | layout | 쓰는 곳 | 필드 |
 |---|---|---|
 | `hook` | 첫 컷·질문. 파란 전면, 큰 흰 글자, 강조 줄은 노랑 | lines(1~2줄), emphasis, sub |

@@ -14,6 +14,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { FONTS_DIR } from './card.mjs';
+import { glassHtml } from './cards-glass.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const font = (file) => pathToFileURL(path.join(FONTS_DIR, file)).href;
@@ -104,6 +105,7 @@ const steps = (step) => {
 };
 
 export function cardHtml(visual, palette, channel) {
+  if (channel?.theme === 'glass') return glassHtml(visual, palette, channel);
   const v = visual || {};
   const p = palette;
   const lines = (Array.isArray(v.lines) ? v.lines : String(v.headline || '').split('\n')).map((s) => String(s).trim()).filter(Boolean);
