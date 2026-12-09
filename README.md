@@ -97,6 +97,12 @@ npm run office:demo     # 가짜 이벤트 재생 (state/demo-events.jsonl, 실�
 node viz/server.mjs --demo --speed 3 --port 4100
 ```
 
+서버를 띄울 수 없는 곳(클라우드 실행, 공유용)에서는 실제 제작 기록을 재생하는 HTML 한 파일로 내보낼 수 있습니다. 브라우저에서 더블클릭으로 열립니다.
+```
+npm run office:export                 # docs/office-replay.html (전체 기록)
+npm run office:export -- 261209-01    # 특정 작업만
+```
+
 | 상태 | 화면 |
 |---|---|
 | start / working | 자리로 돌아가 타이핑, 모니터 켜짐, 말풍선에 현재 작업 |

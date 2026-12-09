@@ -603,6 +603,25 @@ requestAnimationFrame(frame);
 
 // ── 연결 ───────────────────────────────────────────
 const connEl = document.getElementById('conn');
+
+// 기록 재생 모드: 서버 없이 한 파일로 열 때 (npm run office:export 로 생성)
+async function startReplay({ channel, events }) {
+  document.getElementById('title').innerHTML = `${esc(channel)} <small>쇼츠 제작팀 사무실</small>`;
+  const modeEl = document.getElementById('mode');
+  modeEl.hidden = false; modeEl.textContent = '실제 제작 기록 재생';
+  connEl.textContent = '재생 중'; connEl.className = 'pill live';
+  for (;;) {
+    loadHistory([]);
+    for (let i = 0; i < events.length; i++) {
+      const gap = i ? Date.parse(events[i].ts) - Date.parse(events[i - 1].ts) : 0;
+      await wait(Math.max(700, Math.min(3000, gap)));
+      onLive({ ...events[i], ts: new Date().toISOString() });
+    }
+    await wait(12000);
+  }
+}
+if (window.OFFICE_EMBED) startReplay(window.OFFICE_EMBED);
+else {
 fetch('/api/config').then((r) => r.json()).then((cfg) => {
   document.getElementById('title').innerHTML = `${esc(cfg.channel)} <small>쇼츠 제작팀 사무실</small>`;
   document.getElementById('mode').hidden = !cfg.demo;
@@ -617,3 +636,4 @@ function connect() {
   es.addEventListener('error', () => { connEl.textContent = '연결 끊김 · 재시도 중'; connEl.className = 'pill off'; });
 }
 connect();
+}
