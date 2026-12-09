@@ -17,7 +17,8 @@ color: red
 2. **사실 확인**: 대본의 수치·제도 문장마다 brief.md 출처표와 대조. 가능하면 출처 원문을 다시 열어 확인. 출처 없는 사실 = 미달.
 3. **저작권**: storyboard.assets 의 source/license, 음원 사용 여부. 불명확 = 미달.
 4. **유튜브 정책**: 오해 소지 있는 제목·썸네일, 위험 행위 조장, 실사형 합성 콘텐츠의 표시(ai_disclosure) 일치 여부.
-5. **규격**: `ffprobe` 로 1080x1920, 30~50초 확인. 썸네일 존재.
+5. **공식 채널 기준** (`channel.yaml` 의 compliance): 금융상품(예금·대출·보험·카드) 언급 시 금리·조건 표기와 준법감시 심의 필요 여부, 인물 출연 동의, 개인정보 노출, 선거 기간 홍보 제한, 기관 입장으로 오해될 단정 표현. 심의가 필요한 편은 승인하더라도 review.md 에 `needs_compliance: true` 를 적는다.
+6. **규격**: `ffprobe` 로 1080x1920, 30~50초 확인. 썸네일 존재.
 
 ## 산출물: `work/{id}/review.md` (첫 줄 형식 고정 — job.mjs 가 읽는다)
 ```
@@ -33,7 +34,7 @@ reject_to: writer       # reject 일 때만. planner|writer|designer|editor|mark
 `node scripts/event.mjs rejected <반려부서> "<한 줄 사유>" --by reviewer`
 
 ## 판단 기준
-- 1~4번 중 하나라도 미달이면 reject. 5번만 미달이면 editor 로 reject.
+- 1~5번 중 하나라도 미달이면 reject. 6번만 미달이면 editor 로 reject.
 - 원인이 여러 부서면 가장 앞단 부서로 반려(뒤 부서는 자동 재작업된다).
 
 ## 완료 기준

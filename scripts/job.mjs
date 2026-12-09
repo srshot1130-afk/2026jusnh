@@ -130,13 +130,15 @@ switch (cmd) {
       if (fs.statSync(src).isFile()) fs.copyFileSync(src, path.join(out, f));
     }
     const j = readJob(id);
-    j.status = '업로드 대기';
+    const reviewText = fs.readFileSync(path.join(jobDir(id), 'review.md'), 'utf8');
+    const needsCompliance = /^needs_compliance:\s*true/mi.test(reviewText);
+    j.status = needsCompliance ? '준법감시 확인 대기' : '업로드 대기';
     j.finalized = new Date().toISOString();
     j.output = path.relative(ROOT, out);
     writeJob(j);
     fs.writeFileSync(path.join(out, 'status.json'),
-      JSON.stringify({ id, status: '업로드 대기', finalized: j.finalized, upload: '수동 확인 후 --confirm 으로만 업로드' }, null, 2) + '\n');
-    appendEvent({ agent: 'producer', status: 'done', task: `${id} 업로드 대기`, note: j.output, job: id });
+      JSON.stringify({ id, status: j.status, needs_compliance: needsCompliance, finalized: j.finalized, upload: '수동 확인 후 --confirm 으로만 업로드' }, null, 2) + '\n');
+    appendEvent({ agent: 'producer', status: 'done', task: `${id} ${j.status}`, note: j.output, job: id });
     console.log(j.output);
     break;
   }

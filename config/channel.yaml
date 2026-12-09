@@ -3,15 +3,24 @@
 # 모든 부서(에이전트)가 작업 전에 이 파일을 먼저 읽습니다.
 # ─────────────────────────────────────────────
 channel:
-  name: "채널명 미정"                 # 예시값
-  topic: "직장인 생활 꿀팁"            # 예시값
-  target: "25~40세 직장인"             # 예시값
-  tone: "친한 선배가 말해주는 느낌"     # 예시값
+  name: "중울산농협"
+  url: "https://www.youtube.com/@%EC%A4%91%EC%9A%B8%EC%82%B0%EB%86%8D%ED%98%91-r7l"
+  type: official                       # 기관 공식 채널 — 검수팀이 기관 기준(compliance)을 추가 적용
+  topic: "중울산농협 소식, 지역 농업·농산물, 생활 금융 상식, 행사 안내"   # 가정값 — 확인 후 수정
+  target: "조합원과 지역 주민, 농협을 이용하는 30~60대 고객"             # 가정값
+  tone: "동네 농협 직원이 창구에서 친절하게 설명해 주는 느낌. 정중하되 딱딱하지 않게"  # 가정값
   language: ko
-  avoid_topics:                        # 다루지 않을 주제(정치, 특정 기업 비방 등)
-    - 정치·종교 논쟁
-    - 특정 개인·기업 비방
-    - 의료·투자 단정 조언
+  avoid_topics:
+    - 정치·종교 논쟁, 선거 관련 내용
+    - 특정 개인·기업 비방, 타 금융기관 비교·비하
+    - 수익률·금리 등을 보장하는 표현, 투자 권유
+    - 조합원·고객 개인정보가 드러나는 내용
+
+compliance:                            # 공식 채널 추가 기준 (내부 규정 확인 후 수정)
+  financial_ad_review: true            # 예금·대출·보험 등 금융상품이 나오면 준법감시(광고 심의) 확인 전 게시 금지
+  person_consent_required: true        # 조합원·직원·고객 얼굴·목소리·이름은 동의서 확보분만 사용
+  election_period_check: true          # 조합장 선거 등 선거 기간에는 홍보 제한 여부 확인
+  approval_line: "담당자 → 팀장 → (금융상품 포함 시) 준법감시 → 게시"   # 가정값
 
 video:
   min_sec: 30
@@ -27,9 +36,10 @@ schedule:
 
 brand:                                 # thumbnail-style 스킬이 이 값만 사용
   colors:
-    primary: "#1F3A5F"                 # 남색 — 배경/띠
-    accent:  "#FFB703"                 # 머스터드 — 강조 단어 1개
-    base:    "#F4EFE6"                 # 미색 — 밝은 배경
+    # 임시값 — 농협 CI 가이드(전용 색상 코드) 확인 후 교체
+    primary: "#1F3A5F"                 # 배경/띠
+    accent:  "#FFB703"                 # 강조 단어 1개
+    base:    "#F4EFE6"                 # 밝은 배경
     text:    "#141414"
   fonts:
     title: "Black Han Sans"            # OFL 무료 폰트. assets/fonts/ 에 두면 우선 사용
