@@ -194,10 +194,11 @@ dialog textarea{width:100%;min-height:130px;border-radius:10px;border:1px solid 
 <script>
 // ─── 기본값 (초대장과 같은 명단·번호를 사용합니다) ───────────
 var DEFAULT_PRIZES = [
-  ["행운상", "[상품명]", 1],
-  ["3등", "[상품명]", 1],
-  ["2등", "[상품명]", 1],
-  ["1등", "[상품명]", 1]
+  ["깜짝 추첨", "에어팟", 4],
+  ["에어팟", "에어팟", 6],
+  ["서바이벌", "다이슨 에어랩", 1],
+  ["에어랩", "다이슨 에어랩", 2],
+  ["조합장 추첨", "다이슨 에어랩", 2]
 ];
 var DEFAULT_ROSTER = [
   ["001", "장승환", "본점"],
@@ -363,7 +364,7 @@ var DEFAULT_ROSTER = [
 ];
 
 (function(){
-  var LS = 'jn2026_draw_v3';
+  var LS = 'jn2026_draw_v4';
   var state = load();
   var cur = 0, busy = false, sound = true, lastWin = null;
 
