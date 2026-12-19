@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>송년의 밤 긁는 복권</title>
-<meta name="claude:search" content="송년회·연말 행사에서 참가자 모두가 각자 휴대폰으로 동시에 하는 긁는 복권(스크래치 카드) 추첨 게임입니다. 진행자 화면에서 게임을 시작하면 메신저에 올릴 참가 링크와 QR 코드가 나오고, 참가자는 링크를 열어 자기 번호표 번호를 입력한 뒤 은박을 긁어 당첨·꽝을 확인합니다. 전체 인원 중 정해진 수만 당첨되며, 버건디 바탕에 은박 카드와 금색 당첨 화면으로 꾸몄습니다.">
+<meta name="claude:search" content="송년회·연말 행사에서 참가자 모두가 각자 휴대폰으로 동시에 하는 긁는 복권(스크래치 카드) 추첨 게임입니다. 진행자가 게임을 시작해 참가 링크를 메신저에 올리면, 참가자는 이름과 소속을 넣고 무작위 행운번호를 받아 은박을 긁습니다. 정해진 인원만 당첨되며, 진행자 화면에서 참가 현황과 당첨자를 확인합니다. 버건디 바탕에 은박 카드와 금색 당첨 화면으로 꾸몄습니다.">
 <meta property="og:title" content="송년의 밤 행운 복권">
-<meta property="og:description" content="내 번호표 번호를 넣고 은박을 긁어보세요! 행운의 주인공은 단 2명.">
+<meta property="og:description" content="링크를 열고 행운번호를 받아 은박을 긁어보세요! 행운의 주인공은 단 2명.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,9 +19,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-
 .band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 [hidden]{display:none!important}
-h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(32px,6vw,52px)}
 h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:12px}
+h3{font-size:22px;margin:18px 0 8px}
 header{background:var(--deep)}
 .top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
 .top p{margin:8px 0 0;color:var(--mute);font-size:17px}
@@ -29,22 +30,28 @@ header{background:var(--deep)}
 .stat span{display:block;font-size:14px;color:var(--mute)}
 .stat b{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
 .stat b.g{color:var(--gold)}
-.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 48px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 48px;align-items:start}
 @media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
 .qrbox{background:var(--paper);color:var(--wine);border-radius:18px;padding:clamp(16px,3vw,28px);text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-#qr svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border-radius:8px}
+#qr svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto;border-radius:8px}
 #qr p{color:#5a3a32}
-.code{font-family:"Black Han Sans",sans-serif;font-size:clamp(30px,5vw,44px);letter-spacing:.06em;margin-top:12px;line-height:1.1}
-.url{font-size:13px;color:#7d5a52;overflow-wrap:anywhere;margin-top:6px}
-.steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 22px}
-.steps div{background:var(--bg2);border-radius:12px;padding:14px 18px;font-size:clamp(18px,2.4vw,24px);font-weight:700}
-.steps i{font-style:normal;color:var(--gold);font-size:24px}
-.big{font-size:clamp(17px,2vw,20px);color:var(--mute);margin:0 0 10px}
+.code{font-family:"Black Han Sans",sans-serif;font-size:clamp(26px,4vw,36px);margin-top:12px;line-height:1.1}
+.url{font-size:14px;color:#7d5a52;margin-top:6px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 18px}
+.steps div{background:var(--bg2);border-radius:12px;padding:12px 16px;font-size:clamp(17px,2.2vw,22px);font-weight:700}
+.steps i{font-style:normal;color:var(--gold);font-size:22px}
+.big{font-size:clamp(16px,1.9vw,19px);color:var(--mute);margin:0 0 10px}
 .big strong{color:var(--gold)}
-.linkbox{background:var(--deep);border-radius:10px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere;user-select:all;margin-bottom:4px}
-#wins{margin-top:18px;background:var(--gold);color:var(--deep);border-radius:14px;padding:16px 20px}
-#wins span{display:block;font-size:15px;font-weight:700}
-#wins b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.1}
+.linkbox{background:var(--deep);border-radius:10px;padding:12px 14px;font-size:14px;overflow-wrap:anywhere;user-select:all;margin-bottom:4px}
+.panel{margin-top:18px;background:var(--paper);color:var(--wine);border-radius:14px;padding:16px 20px}
+.panel h3{margin-top:0;color:var(--wine)}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:8px 0;border-top:1px solid #ecd6cb}
+.panel li:first-child{border-top:0}
+.panel li b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(26px,4vw,36px);line-height:1.1}
+.panel li span{font-size:clamp(18px,2.4vw,24px);font-weight:700}
+.panel p{margin:8px 0 0;color:#5a3a32}
+.panel .btn{background:var(--wine);color:var(--paper)}
 .how{background:var(--deep)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 48px}
 .how p,.how li{color:var(--mute);margin:0 0 10px}
@@ -55,15 +62,23 @@ header{background:var(--deep)}
 .bar i.x{background:#b46a74}
 .bar em{font-style:normal;text-align:right;color:var(--ink)}
 .note{font-size:13px;color:#c9a39f}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.msg{color:#ffb4a8;font-size:15px;min-height:1.4em;margin:10px 0 0}
+details{background:var(--bg2);border-radius:12px;padding:12px 16px;margin:0 0 18px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details ol{margin:10px 0 4px;padding-left:22px;color:var(--mute)}
+details li{margin-bottom:6px}
+details strong{color:var(--ink)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 label.wide{grid-column:1/-1}
 input{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid #8a4352;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border-radius:22px;border:0;cursor:pointer;background:var(--gold);color:var(--deep)}
 .btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #a35a68}
-.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 a{color:var(--gold)}
+.demo{display:inline-block;background:var(--gold);color:var(--deep);font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
 /* participant */
 .pl{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px max(16px,4vw)}
 .pl>div{width:min(100%,460px)}
@@ -73,13 +88,15 @@ a{color:var(--gold)}
 .ticket::before,.ticket::after{content:"";position:absolute;top:64px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
 .ticket::before{left:-11px}.ticket::after{right:-11px}
 .th{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px dashed #e2c6b8;padding-bottom:12px;margin-bottom:16px}
-.th h2{margin:0;font-size:30px}
-.th span{font-size:14px;color:#9a5a63}
+.th h2{margin:0;font-size:28px}
+.th span{font-size:14px;color:#9a5a63;text-align:right}
 .ticket label{color:#7d5a52;font-size:15px}
-.ticket input{background:#fff;color:var(--wine);border-color:#d8b3a8;font-size:28px;font-weight:900;text-align:center;min-height:60px}
-.ticket .btn{width:100%;min-height:52px;font-size:18px;margin-top:12px;background:var(--wine);color:var(--paper)}
-.ticket .msg{color:#b3261e;font-size:15px;min-height:1.5em;margin:8px 0 0;text-align:center}
+.ticket input{background:#fff;color:var(--wine);border-color:#d8b3a8;font-size:18px;font-weight:700;min-height:52px}
+.ticket .btn{width:100%;min-height:52px;font-size:18px;margin-top:14px;background:var(--wine);color:var(--paper)}
+.ticket .msg{color:#b3261e;text-align:center}
 .ticket .hint{color:#7d5a52;font-size:14px;margin:10px 0 0;text-align:center}
+.spin{width:56px;height:56px;border-radius:50%;border:6px solid #ecd6cb;border-top-color:var(--wine);margin:18px auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 .area{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden}
 .res{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;padding:12px;gap:6px}
 .res.win{background:radial-gradient(circle at 50% 45%,#fff3c4,var(--gold) 70%,#d99a1e)}
@@ -88,16 +105,16 @@ a{color:var(--gold)}
 .lose #rtitle{color:#7d6d68}
 #rsub{font-size:15px;color:#5a3a32}
 canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .5s}
-.after{margin-top:14px;text-align:center;font-weight:700;color:var(--wine)}
-.ticket .btn.o{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 2px #d8b3a8}
+.after{margin:14px 0 0;text-align:center;font-weight:700;color:var(--wine)}
+.who{text-align:center;color:#7d5a52;font-size:14px;margin:6px 0 0}
 .back{display:block;text-align:center;margin-top:18px;font-size:14px}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:11;width:100%;height:100%}
 .ov{position:fixed;inset:0;background:rgba(20,2,8,.78);display:grid;place-items:center;padding:16px;z-index:10}
-.dlg{width:min(100%,400px);background:var(--paper);color:var(--wine);border-radius:14px;padding:22px}
+.dlg{width:min(100%,420px);background:var(--paper);color:var(--wine);border-radius:14px;padding:22px}
 .dlg p{margin:0 0 6px;color:#5a3a32;font-size:17px}
 .dlg .btn{flex:1}
 .dlg .btn.o{color:var(--wine);box-shadow:inset 0 0 0 2px #d8b3a8}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -107,11 +124,11 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
 <header class="band">
  <div class="wrap top">
   <div>
-   <h1>송년의 밤 행운 복권</h1>
-   <p id="lead">카카오톡 링크를 열고, 내 번호표 번호를 넣고, 은박을 긁어보세요</p>
+   <h1>송년의 밤 행운 복권<span class="demo" id="demoTag" hidden>연습 모드</span></h1>
+   <p>카카오톡 링크를 열고, 행운번호를 받아, 은박을 긁어보세요</p>
   </div>
   <div class="stats">
-   <div class="stat"><span>참가 인원</span><b id="sN">100명</b></div>
+   <div class="stat"><span>참가</span><b id="sJ">0/100명</b></div>
    <div class="stat"><span>당첨</span><b id="sW" class="g">2명</b></div>
    <div class="stat"><span>1인당 당첨 확률</span><b id="sP">2.0%</b></div>
   </div>
@@ -122,36 +139,57 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
  <div class="wrap">
   <div id="setup">
    <h2>게임 준비</h2>
-   <p class="big">참가자에게 <strong>1번부터 차례로 번호표</strong>를 나눠 준 뒤, 인원과 당첨 수를 확인하고 게임을 시작하세요.</p>
+   <details id="guide">
+    <summary>처음 한 번: 추첨 서버 만들기(약 10분)</summary>
+    <ol>
+     <li>아래 <strong>‘서버 코드 복사’</strong>를 누릅니다.</li>
+     <li>구글 계정으로 <strong>script.google.com</strong>에 들어가 <strong>새 프로젝트</strong>를 만들고, 기본 코드를 지운 뒤 붙여 넣습니다.</li>
+     <li>코드 맨 위 <strong>ADMIN_PIN = '0000'</strong>을 진행자만 아는 숫자로 바꾸고 저장합니다.</li>
+     <li><strong>배포 → 새 배포 → 웹 앱</strong>을 고르고, 실행은 <strong>나</strong>, 액세스 권한은 <strong>모든 사용자</strong>로 정해 배포합니다. 권한 승인 화면이 나오면 허용합니다.</li>
+     <li>나온 <strong>웹 앱 URL</strong>(…/exec로 끝남)을 아래 ‘추첨 서버 주소’에 붙여 넣습니다.</li>
+    </ol>
+    <div class="btns"><button class="btn o" id="bCode" type="button">서버 코드 복사</button></div>
+    <p class="note" id="codeMsg"></p>
+   </details>
    <form id="fSetup" autocomplete="off">
-    <label>참가 인원(번호표 수)<input id="fN" type="number" min="2" max="999" inputmode="numeric" value="100"></label>
-    <label>당첨 인원<input id="fW" type="number" min="1" max="998" inputmode="numeric" value="2"></label>
-    <label class="wide">참가 주소(QR에 담길 이 페이지의 주소)<input id="fB" type="url" inputmode="url"></label>
+    <label class="wide">추첨 서버 주소(Apps Script 웹 앱 URL)<input id="fA" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label>진행자 비밀번호(ADMIN_PIN)<input id="fK" type="password" inputmode="numeric" autocomplete="off"></label>
+    <label>참가 인원(최대)<input id="fN" type="number" min="2" max="500" inputmode="numeric" value="100"></label>
+    <label>당첨 인원<input id="fW" type="number" min="1" max="499" inputmode="numeric" value="2"></label>
+    <label class="wide">참가 페이지 주소(카카오톡에 올릴 링크의 앞부분)<input id="fB" type="url" inputmode="url"></label>
    </form>
-   <div class="btns"><button class="btn" id="bStart" type="button">게임 시작(QR 만들기)</button></div>
-   <p class="note" id="setupMsg"></p>
+   <div class="btns">
+    <button class="btn" id="bStart" type="button">게임 시작</button>
+    <button class="btn o" id="bDemo" type="button">서버 없이 연습해 보기</button>
+   </div>
+   <p class="msg" id="setupMsg"></p>
   </div>
 
   <div id="live" class="stage" hidden>
    <div class="qrbox">
     <div id="qr"></div>
-    <div class="code" id="code"></div>
-    <div class="url" id="url"></div>
+    <div class="code">현장용 QR</div>
+    <div class="url" id="codeTxt"></div>
    </div>
    <div>
     <h2>지금 모두 함께 긁어주세요</h2>
-    <div class="steps"><div>카톡 링크 열기</div><i>→</i><div>번호표 번호 입력</div><i>→</i><div>은박 긁기</div></div>
-    <p class="big">번호표 <strong id="lN">100</strong>장 중 <strong id="lW">2</strong>장이 당첨입니다. 당첨되신 분은 <strong>번호표를 들고 무대 앞으로</strong> 나와 주세요.</p>
-    <p class="big">아래 ‘카카오톡용 링크 복사’를 눌러 카카오톡 채널 게시글에 붙여 넣으세요. 현장에서는 QR로도 들어올 수 있습니다.</p>
+    <div class="steps"><div>링크 열기</div><i>→</i><div>이름·소속 입력</div><i>→</i><div>은박 긁기</div></div>
+    <p class="big">행운번호 <strong id="lN">100</strong>개 중 <strong id="lW">2</strong>개가 당첨입니다. 당첨되신 분은 <strong>휴대폰 화면을 들고 무대 앞으로</strong> 나와 주세요.</p>
     <div class="linkbox" id="linkTxt"></div>
     <div class="btns">
      <button class="btn" id="bCopy" type="button">카카오톡용 링크 복사</button>
-     <button class="btn o" id="bReveal" type="button">당첨 번호 공개</button>
+     <button class="btn o" id="bReveal" type="button">당첨자 확인</button>
      <button class="btn o" id="bPreview" type="button">참가 화면 미리보기</button>
      <button class="btn o" id="bNew" type="button">새 게임</button>
     </div>
-    <p class="note" id="copyMsg" style="overflow-wrap:anywhere"></p>
-    <div id="wins" hidden><span>당첨 번호표</span><b id="winList"></b></div>
+    <p class="msg" id="liveMsg"></p>
+    <div class="panel" id="wins" hidden>
+     <h3>당첨자</h3>
+     <ul id="winList"></ul>
+     <p id="unclaimed"></p>
+     <div class="btns"><button class="btn" id="bExtra" type="button" hidden>추가 당첨자 뽑기</button></div>
+     <ul id="extraList"></ul>
+    </div>
    </div>
   </div>
  </div>
@@ -161,8 +199,8 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
  <div class="wrap cols">
   <div>
    <h2>추첨 방식</h2>
-   <p>게임을 시작하는 순간 <strong>무작위 게임 코드</strong>가 만들어지고, 이 코드로 <strong id="hTxt">번호표 100장 중 2장</strong>의 당첨 번호가 정해집니다. 모든 참가자 휴대폰이 같은 코드를 쓰므로 동시에 긁어도 결과가 같고, 번호표는 한 사람에 한 장이라 당첨자는 정확히 정해진 인원만 나옵니다.</p>
-   <p>코드는 시작 버튼을 누를 때 처음 만들어지므로 진행자를 포함해 누구도 미리 당첨 번호를 알 수 없습니다.</p>
+   <p>게임을 시작하면 추첨 서버가 <strong id="hTxt">행운번호 1~100번</strong>의 배정 순서와 당첨 번호를 무작위로 정해 둡니다. 참가자가 링크를 열면 서버가 <strong>겹치지 않는 번호를 한 사람에 하나씩</strong> 나눠 주므로, 동시에 참여해도 당첨자는 정해진 인원을 넘지 않습니다.</p>
+   <p>번호를 받는 순서는 당첨 확률과 관계없습니다. 먼저 들어오든 나중에 들어오든 1인당 확률은 같습니다.</p>
    <p>참고로 휴대폰마다 2% 확률로 따로 뽑으면 100명 기준 당첨자 수가 아래처럼 들쭉날쭉해집니다.</p>
    <div class="bars">
     <div class="bar"><span>0명 당첨</span><i class="x" style="width:13%"></i><em>약 13%</em></div>
@@ -173,10 +211,11 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
   </div>
   <div>
    <h2>진행 시 유의사항</h2>
-   <p>휴대폰 한 대에서는 <strong>번호 하나만</strong> 입력할 수 있습니다. 입력 전에 번호를 다시 확인하도록 안내해 주세요.</p>
-   <p>상품은 반드시 <strong>실물 번호표</strong>와 ‘당첨 번호 공개’ 화면의 번호를 대조해서 지급하세요. 다른 사람 번호를 입력해 결과를 미리 보더라도 그 번호표가 없으면 상품을 받을 수 없습니다.</p>
-   <p>‘새 게임’을 누르면 코드와 당첨 번호가 바뀝니다. 이미 참가한 뒤에는 누르지 마세요.</p>
-   <p class="note">참가자는 카카오톡에서 링크만 누르면 되고, 로그인이나 앱 설치가 필요 없습니다. 링크를 올리기 전에 휴대폰 한 대로 미리 열어 보세요.</p>
+   <p><strong>참가 인원은 실제 참석 인원에 맞춰</strong> 입력하세요. 인원을 넉넉히 잡으면 당첨 번호가 아무에게도 배정되지 않을 수 있습니다. 이때는 ‘당첨자 확인’에서 <strong>추가 당첨자 뽑기</strong>로 참가자 중 무작위로 채울 수 있습니다.</p>
+   <p>한 휴대폰, 같은 이름·소속으로는 번호를 한 번만 받습니다. 다시 들어오면 처음 받은 번호가 그대로 나옵니다.</p>
+   <p>상품은 당첨자 휴대폰 화면의 <strong>행운번호·이름</strong>과 진행자 화면의 당첨자 목록을 대조해서 지급하세요.</p>
+   <p>‘새 게임’을 누르면 그동안 배정된 번호가 모두 지워집니다. 참가가 시작된 뒤에는 누르지 마세요.</p>
+   <p class="note">참가자는 링크만 누르면 되고 로그인이나 앱 설치가 필요 없습니다. 링크를 올리기 전에 휴대폰 두세 대로 미리 시험해 보세요.</p>
   </div>
  </div>
 </section>
@@ -186,25 +225,32 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
 <div id="player" class="pl" hidden>
  <div>
   <h1>송년의 밤 행운 복권</h1>
-  <p class="sub" id="pSub">번호표 100장 중 2장 당첨</p>
+  <p class="sub" id="pSub">행운의 주인공을 찾습니다</p>
 
   <div class="ticket" id="tBad" hidden>
-   <div class="th"><h2>입장할 수 없어요</h2><span>주소 확인</span></div>
+   <div class="th"><h2>입장할 수 없어요</h2><span>링크 확인</span></div>
    <p class="hint" style="font-size:16px">카카오톡 채널에 올라온 참가 링크로 다시 들어와 주세요.</p>
   </div>
 
-  <div class="ticket" id="tNum" hidden>
-   <div class="th"><h2>내 번호 입력</h2><span id="tCodeLbl"></span></div>
-   <form id="fNum" autocomplete="off">
-    <label class="wide">번호표에 적힌 번호<input id="fP" type="number" inputmode="numeric" min="1"></label>
+  <div class="ticket" id="tJoin" hidden>
+   <div class="th"><h2>행운번호 받기</h2><span>상품 지급 확인용</span></div>
+   <form id="fJoin" autocomplete="off">
+    <label class="wide">이름<input id="fName" type="text" maxlength="20" autocomplete="name"></label>
+    <label class="wide">소속(사무소·부서)<input id="fTeam" type="text" maxlength="20"></label>
    </form>
-   <button class="btn" id="bNum" type="button">복권 받기</button>
-   <p class="msg" id="nMsg"></p>
-   <p class="hint">한 휴대폰에서는 번호 하나만 입력할 수 있어요.</p>
+   <button class="btn" id="bJoin" type="button">행운번호 받기</button>
+   <p class="msg" id="jMsg"></p>
+   <p class="hint">번호는 무작위로 한 번만 배정됩니다.</p>
+  </div>
+
+  <div class="ticket" id="tWait" hidden>
+   <div class="th"><h2>번호 뽑는 중</h2><span>잠시만요</span></div>
+   <div class="spin" aria-hidden="true"></div>
+   <p class="hint" id="wMsg" role="status">행운번호를 뽑고 있어요.</p>
   </div>
 
   <div class="ticket" id="tCard" hidden>
-   <div class="th"><h2 id="mnum">1번</h2><span>송년의 밤 행운 복권</span></div>
+   <div class="th"><h2 id="mnum">행운번호</h2><span id="mwho"></span></div>
    <div class="area">
     <div class="res" id="res"><div id="rtitle"></div><div id="rsub"></div></div>
     <canvas id="cv" aria-label="은박을 긁으면 결과가 나타납니다"></canvas>
@@ -219,7 +265,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
 <div class="ov" id="cov" hidden>
  <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="cmsg">
   <p id="cmsg"></p>
-  <p class="note" id="cnote" style="color:#7d5a52;font-size:14px"></p>
+  <p id="cnote" style="color:#7d5a52;font-size:14px"></p>
   <div class="btns"><button class="btn o" id="cNo" type="button">취소</button><button class="btn" id="cYes" type="button">확인</button></div>
  </div>
 </div>
@@ -227,24 +273,32 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
 <canvas id="cf"></canvas>
 
 <script src="qrcode.js"></script>
+<script src="server.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
-const HK='scratch-host-v2',PK='scratch-play-';
+const HK='scratch-host-v3',CK='scratch-claim-',DK='scratch-dev',SK='scratch-demo';
 const DEF_BASE='https://srshot1130-afk.github.io/2026jusnh/scratch-lottery/';
-const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const hot=window.claude?.hot;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-
-/* 같은 코드면 어느 기기에서나 같은 당첨 번호가 나오는 난수 */
-function seed(str){let a=1779033703,b=3144134277,c=1013904242,d=2773480762;for(let i=0;i<str.length;i++){const k=str.charCodeAt(i);a=b^Math.imul(a^k,597399067);b=c^Math.imul(b^k,2869860233);c=d^Math.imul(c^k,951274213);d=a^Math.imul(d^k,2716044179)}a=Math.imul(c^(a>>>18),597399067);b=Math.imul(d^(b>>>22),2869860233);c=Math.imul(a^(c>>>17),951274213);d=Math.imul(b^(d>>>19),2716044179);return[(a^b^c^d)>>>0,(b^a)>>>0,(c^a)>>>0,(d^a)>>>0]}
-function sfc32(a,b,c,d){return()=>{a>>>=0;b>>>=0;c>>>=0;d>>>=0;let t=(a+b)|0;a=b^b>>>9;b=c+(c<<3)|0;c=(c<<21|c>>>11);d=d+1|0;t=t+d|0;c=c+t|0;return(t>>>0)/4294967296}}
-function winners(g){const r=sfc32(...seed(`jusnh|${g.code}|${g.n}|${g.w}`));for(let i=0;i<20;i++)r();const a=Array.from({length:g.n},(_,i)=>i+1);for(let i=g.n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,g.w).sort((x,y)=>x-y)}
-function newCode(){const u=new Uint32Array(6);crypto.getRandomValues(u);return Array.from(u,x=>ABC[x%ABC.length]).join('')}
-const tag=g=>`g-${g.code}-${g.n}-${g.w}`;
-function parse(h){const m=/^#?g-([A-Z2-9]{6})-(\d{1,3})-(\d{1,3})$/.exec(h||'');if(!m)return null;const g={code:m[1],n:+m[2],w:+m[3]};return g.n>=2&&g.w>=1&&g.w<g.n?g:null}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sid=u=>{const m=/\/macros\/s\/([A-Za-z0-9_-]{10,200})\/exec/.exec(u||'');return m?m[1]:null};
 function defBase(){return /\.github\.io$/.test(location.hostname)?location.origin+location.pathname:DEF_BASE}
+
+/* 연습 모드: server.js를 이 브라우저 안에서 그대로 돌린다 */
+window.PropertiesService={getScriptProperties:()=>{const L=()=>store.get(SK)||{},S=o=>store.set(SK,o);return{
+ getProperty:k=>{const o=L();return k in o?o[k]:null},setProperty:(k,v)=>{const o=L();o[k]=String(v);S(o)},
+ setProperties:m=>{const o=L();for(const k in m)o[k]=String(m[k]);S(o)},getProperties:()=>L(),deleteAllProperties:()=>S({})}}};
+window.LockService={getScriptLock:()=>({tryLock:()=>true,waitLock(){},releaseLock(){}})};
+window.ContentService={MimeType:{JSON:'json'},createTextOutput:t=>({t,setMimeType(){return this}})};
+
+async function api(base,params){
+ if(base==='demo'){await sleep(400);if(typeof doGet!=='function')throw new Error('연습 모드를 불러오지 못했습니다.');return JSON.parse(doGet({parameter:params}).t)}
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
+ try{const r=await fetch(base+'?'+new URLSearchParams(params),{signal:ctl.signal,redirect:'follow'});if(!r.ok)throw new Error('서버 응답 오류('+r.status+')');return await r.json()}
+ finally{clearTimeout(tm)}
+}
 
 let ask;{let yes=null;ask=(msg,note,fn)=>{$('#cmsg').textContent=msg;$('#cnote').textContent=note||'';yes=fn;$('#cNo').hidden=!fn;$('#cov').hidden=false;$('#cYes').focus()};
  $('#cNo').addEventListener('click',()=>{$('#cov').hidden=true});
@@ -252,79 +306,131 @@ let ask;{let yes=null;ask=(msg,note,fn)=>{$('#cmsg').textContent=msg;$('#cnote')
  addEventListener('keydown',e=>{if(e.key==='Escape')$('#cov').hidden=true})}
 
 /* ---------- 진행자 ---------- */
-let H={game:null,base:'',shown:false};
-function stats(n,w){$('#sN').textContent=n+'명';$('#sW').textContent=w+'명';$('#sP').textContent=(w/n*100).toFixed(1)+'%';$('#hTxt').textContent=`번호표 ${n}장 중 ${w}장`}
+let H={api:'',pin:'',base:'',n:100,w:2,game:null,reveal:false};
+let poll=null,lastStatus=null;
+function saveHost(){store.set(HK,{...H,pin:''});try{sessionStorage.setItem(HK+'-pin',H.pin||'')}catch(e){}}
+function stats(n,w,j){$('#sJ').textContent=`${j??0}/${n}명`;$('#sW').textContent=w+'명';$('#sP').textContent=n?(w/n*100).toFixed(1)+'%':'-';$('#hTxt').textContent=`행운번호 1~${n}번`}
+const joinLink=()=>{const b=(H.base||defBase()).replace(/[?#].*$/,'');return H.api==='demo'?b+'#play':`${b}?g=${H.game.code}&s=${sid(H.api)}`};
 function qrSvg(text){
- if(typeof qrcode!=='function')return '<p>QR을 만들지 못했습니다. 아래 주소와 게임 코드로 접속하도록 안내해 주세요.</p>';
+ if(typeof qrcode!=='function')return '<p>QR을 만들지 못했습니다. 링크로 안내해 주세요.</p>';
  const q=qrcode(0,'M');q.addData(text);q.make();const c=q.getModuleCount(),m=3,s=c+m*2;let p='';
  for(let r=0;r<c;r++)for(let x=0;x<c;x++)if(q.isDark(r,x))p+=`M${x+m} ${r+m}h1v1h-1z`;
  return `<svg viewBox="0 0 ${s} ${s}" shape-rendering="crispEdges" role="img" aria-label="참가용 QR 코드"><rect width="${s}" height="${s}" fill="#fff"/><path d="${p}" fill="#14060a"/></svg>`;
 }
+function fillSetup(){$('#fA').value=H.api==='demo'?'':H.api;$('#fK').value=H.pin;$('#fN').value=H.n;$('#fW').value=H.w;$('#fB').value=H.base||defBase()}
 function drawHost(){
  const g=H.game;
- $('#setup').hidden=!!g;$('#live').hidden=!g;
- if(!g){$('#fB').value=H.base||defBase();stats(+$('#fN').value||100,+$('#fW').value||2);return}
- stats(g.n,g.w);
+ $('#setup').hidden=!!g;$('#live').hidden=!g;$('#demoTag').hidden=H.api!=='demo';
+ if(!g){fillSetup();stats(+$('#fN').value||0,+$('#fW').value||0,0);stopPoll();return}
+ stats(g.n,g.w,lastStatus?.joined);
  $('#qr').innerHTML=qrSvg(joinLink());
- $('#code').textContent='현장용 QR';
- $('#url').textContent='게임 코드 '+g.code;$('#linkTxt').textContent=joinLink();$('#copyMsg').textContent='';
+ $('#codeTxt').textContent='게임 코드 '+g.code;
+ $('#linkTxt').textContent=joinLink();
  $('#lN').textContent=g.n;$('#lW').textContent=g.w;
- $('#wins').hidden=!H.shown;
- if(H.shown)$('#winList').textContent=winners(g).map(x=>x+'번').join(' · ');
- $('#bReveal').textContent=H.shown?'당첨 번호 숨기기':'당첨 번호 공개';
+ $('#bReveal').textContent=H.reveal?'당첨자 숨기기':'당첨자 확인';
+ $('#wins').hidden=!H.reveal;
+ startPoll();
 }
-function saveHost(){store.set(HK,H)}
-['#fN','#fW'].forEach(s=>$(s).addEventListener('input',()=>stats(+$('#fN').value||0,+$('#fW').value||0)));
-$('#fB').addEventListener('input',e=>{H.base=e.target.value.trim();saveHost()});
-$('#bStart').addEventListener('click',()=>{
- const n=Math.floor(+$('#fN').value),w=Math.floor(+$('#fW').value),b=$('#fB').value.trim();
- if(!(n>=2&&n<=999))return ask('참가 인원은 2~999명 사이로 입력해 주세요.');
- if(!(w>=1&&w<n))return ask('당첨 인원은 1명 이상, 참가 인원보다 적게 입력해 주세요.');
- if(!/^https?:\/\/\S+$/.test(b))return ask('참가 주소를 http:// 또는 https:// 로 시작하는 주소로 입력해 주세요.');
- ask(`번호표 ${n}장 중 ${w}장 당첨으로 게임을 시작할까요?`,'시작하면 게임 코드와 QR이 만들어지고 당첨 번호가 정해집니다.',()=>{
-  H={game:{code:newCode(),n,w},base:b,shown:false};saveHost();drawHost();
+function drawStatus(s){
+ lastStatus=s;stats(s.n,s.w,s.joined);
+ if(!H.reveal||!s.winners)return;
+ const li=(c,t)=>{const e=document.createElement('li');const b=document.createElement('b');b.textContent=c.no+'번';const n=document.createElement('span');n.textContent=`${c.name} (${c.team})`;e.append(b,n);if(t){const x=document.createElement('em');x.textContent=t;x.style.cssText='font-style:normal;font-size:14px;color:#9a5a63';e.append(x)}return e};
+ $('#winList').replaceChildren(...s.winners.map(c=>li(c)));
+ if(!s.winners.length)$('#winList').innerHTML='<li><span>아직 당첨된 참가자가 없습니다</span></li>';
+ const full=s.joined>=s.n,left=Math.max(0,(s.unclaimed||0)-(s.extra||[]).length);
+ $('#unclaimed').textContent=left?`아직 주인을 찾지 못한 당첨이 ${left}개 있습니다. (참가 ${s.joined}/${s.n}명)`+(full?'':' 참가가 끝났는데도 남아 있으면 추가 당첨자를 뽑으세요.'):'당첨자가 모두 정해졌습니다.';
+ $('#bExtra').hidden=!left;
+ $('#extraList').replaceChildren(...(s.extra||[]).map(c=>li(c,'추가 당첨')));
+}
+async function refresh(){
+ if(!H.game)return;
+ try{const s=await api(H.api,{a:'status',pin:H.pin,reveal:H.reveal?'1':'0'});
+  if(!s.ok){$('#liveMsg').textContent=s.error||'상태를 불러오지 못했습니다.';return}
+  if(s.code&&s.code!==H.game.code){$('#liveMsg').textContent='서버에서 다른 게임이 진행 중입니다. 다른 기기에서 새 게임을 만들었는지 확인해 주세요.';return}
+  $('#liveMsg').textContent='';drawStatus(s);
+ }catch(e){$('#liveMsg').textContent='서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.'}
+}
+function startPoll(){if(poll)return;refresh();poll=setInterval(()=>{if(!document.hidden)refresh()},8000)}
+function stopPoll(){clearInterval(poll);poll=null;lastStatus=null}
+
+async function begin(apiUrl){
+ const n=Math.floor(+$('#fN').value),w=Math.floor(+$('#fW').value),b=$('#fB').value.trim(),pin=$('#fK').value;
+ const m=$('#setupMsg');m.textContent='';
+ if(apiUrl!=='demo'&&!sid(apiUrl))return m.textContent='추첨 서버 주소를 확인해 주세요. https://script.google.com/macros/s/…/exec 형식이어야 합니다.';
+ if(!(n>=2&&n<=500))return m.textContent='참가 인원은 2~500명 사이로 입력해 주세요.';
+ if(!(w>=1&&w<n))return m.textContent='당첨 인원은 1명 이상, 참가 인원보다 적게 입력해 주세요.';
+ if(!/^https?:\/\/\S+$/.test(b))return m.textContent='참가 페이지 주소를 확인해 주세요.';
+ const p=apiUrl==='demo'?(typeof ADMIN_PIN!=='undefined'?ADMIN_PIN:''):pin;
+ if(apiUrl!=='demo'&&!pin)return m.textContent='진행자 비밀번호를 입력해 주세요.';
+ ask(`행운번호 ${n}개 중 ${w}개 당첨으로 게임을 시작할까요?`,apiUrl==='demo'?'연습 모드는 이 브라우저 안에서만 동작합니다.':'서버에 남아 있던 이전 게임 기록은 지워집니다.',async()=>{
+  $('#bStart').disabled=$('#bDemo').disabled=true;m.textContent='서버에 연결하는 중…';
+  try{const r=await api(apiUrl,{a:'new',pin:p,n,w});
+   if(!r.ok){m.textContent=r.error||'게임을 만들지 못했습니다.';return}
+   H={api:apiUrl,pin:p,base:b,n,w,game:{code:r.code,n:r.n,w:r.w},reveal:false};saveHost();m.textContent='';drawHost();
+  }catch(e){m.textContent='서버에 연결하지 못했습니다. 주소와 배포 설정(액세스: 모든 사용자)을 확인해 주세요.'}
+  finally{$('#bStart').disabled=$('#bDemo').disabled=false}
  });
+}
+['#fN','#fW'].forEach(s=>$(s).addEventListener('input',()=>{H.n=+$('#fN').value||H.n;H.w=+$('#fW').value||H.w;stats(+$('#fN').value||0,+$('#fW').value||0,0)}));
+$('#fA').addEventListener('input',e=>{H.api=e.target.value.trim();saveHost()});
+$('#fB').addEventListener('input',e=>{H.base=e.target.value.trim();saveHost()});
+$('#bStart').addEventListener('click',()=>begin($('#fA').value.trim()));
+$('#bDemo').addEventListener('click',()=>begin('demo'));
+$('#bCode').addEventListener('click',async()=>{
+ const m=$('#codeMsg');
+ try{const t=await (await fetch('server.js')).text();await navigator.clipboard.writeText(t);m.textContent='복사했습니다. Apps Script 편집기에 붙여 넣으세요.'}
+ catch(e){m.textContent='복사하지 못했습니다. 이 페이지 주소 끝에 server.js 를 붙여 열고 내용을 직접 복사해 주세요.'}
 });
+$('#bCopy').addEventListener('click',async()=>{const l=joinLink();try{await navigator.clipboard.writeText(l);$('#liveMsg').textContent='복사했습니다. 카카오톡 채널 게시글에 붙여 넣으세요.'}catch(e){$('#liveMsg').textContent='복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.'}});
 $('#bReveal').addEventListener('click',()=>{
- if(H.shown){H.shown=false;saveHost();drawHost();return}
- ask('당첨 번호를 화면에 공개할까요?','모든 참가자가 다 긁은 뒤에 공개하는 것을 권합니다.',()=>{H.shown=true;saveHost();drawHost()});
+ if(H.reveal){H.reveal=false;saveHost();drawHost();return}
+ ask('당첨자를 화면에 표시할까요?','참가자 화면이 스크린에 비치고 있다면 먼저 확인해 주세요.',()=>{H.reveal=true;saveHost();drawHost();refresh()});
 });
-$('#bNew').addEventListener('click',()=>ask('새 게임을 만들까요?','게임 코드와 당첨 번호가 모두 바뀌고, 이전 QR로 참가한 결과는 무효가 됩니다. 이미 참가자가 긁기 시작했다면 누르지 마세요.',()=>{H.game=null;H.shown=false;saveHost();drawHost()}));
-const joinLink=()=>{const b=(H.base||defBase()).replace(/[?#].*$/,'');return b+'?g='+tag(H.game).slice(2)};
-$('#bCopy').addEventListener('click',async()=>{const l=joinLink();try{await navigator.clipboard.writeText(l);$('#copyMsg').textContent='복사했습니다. 카카오톡 채널 게시글에 붙여 넣으세요.'}catch(e){$('#copyMsg').textContent='복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.'}});
-$('#bPreview').addEventListener('click',()=>{location.hash=tag(H.game)});
+$('#bExtra').addEventListener('click',()=>ask('추가 당첨자를 뽑을까요?','이미 번호를 받은 참가자 중 당첨되지 않은 사람 1명을 무작위로 뽑습니다. 남은 당첨 번호 수만큼만 뽑으세요.',async()=>{
+ try{const r=await api(H.api,{a:'extra',pin:H.pin});if(!r.ok)$('#liveMsg').textContent=r.error;else refresh()}catch(e){$('#liveMsg').textContent='서버에 연결하지 못했습니다.'}
+}));
+$('#bNew').addEventListener('click',()=>ask('새 게임을 준비할까요?','다음 화면에서 게임을 시작하면 서버의 이전 게임 기록이 모두 지워집니다. 참가가 시작된 뒤에는 누르지 마세요.',()=>{H.game=null;H.reveal=false;saveHost();drawHost()}));
+$('#bPreview').addEventListener('click',()=>{location.hash='play'});
 
 /* ---------- 참가자 ---------- */
-let G=null,P=null,done=false,drawing=false,last=null,moves=0;
+let G=null,C=null,done=false,drawing=false,last=null,moves=0;
 const cv=$('#cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
-function show(id){['#tBad','#tNum','#tCard'].forEach(s=>$(s).hidden=s!==id)}
+function dev(){let d=store.get(DK);if(!d){const u=new Uint32Array(4);crypto.getRandomValues(u);d=Array.from(u,x=>x.toString(36)).join('');store.set(DK,d)}return d}
+function show(id){['#tBad','#tJoin','#tWait','#tCard'].forEach(s=>$(s).hidden=s!==id)}
 function drawPlayer(){
  $('#toHost').hidden=!(H.game&&G&&H.game.code===G.code);
  if(!G){$('#pSub').textContent='';show('#tBad');return}
- $('#pSub').textContent=`번호표 ${G.n}장 중 ${G.w}장 당첨`;
- $('#tCodeLbl').textContent='게임 코드 '+G.code;
- $('#fP').max=G.n;$('#fP').placeholder=`1 ~ ${G.n}`;
- P=store.get(PK+G.code);
- if(!P||!(P.num>=1&&P.num<=G.n)){show('#tNum');return}
- show('#tCard');openCard();
+ $('#pSub').textContent='행운의 주인공을 찾습니다';
+ C=store.get(CK+G.code);
+ if(C&&C.no){show('#tCard');openCard();return}
+ show('#tJoin');
 }
-$('#fP').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#bNum').click()}});
-$('#bNum').addEventListener('click',()=>{
- const v=Math.floor(+$('#fP').value);
- if(!(v>=1&&v<=G.n)){$('#nMsg').textContent=`1부터 ${G.n} 사이의 번호를 입력해 주세요.`;return}
- $('#nMsg').textContent='';
- ask(`내 번호표가 ${v}번이 맞나요?`,'확인하면 이 휴대폰에서는 번호를 바꿀 수 없습니다.',()=>{P={num:v,open:false};store.set(PK+G.code,P);drawPlayer()});
-});
+async function join(){
+ const name=$('#fName').value.trim(),team=$('#fTeam').value.trim(),m=$('#jMsg');
+ if(!name||!team){m.textContent='이름과 소속을 모두 입력해 주세요.';return}
+ m.textContent='';show('#tWait');$('#wMsg').textContent='행운번호를 뽑고 있어요.';
+ for(let i=1;i<=10;i++){
+  try{const r=await api(G.api,{a:'join',code:G.code,name,team,dev:dev()});
+   if(r.ok){C={no:r.no,win:!!r.win,name:r.name,team:r.team,open:false};store.set(CK+G.code,C);show('#tCard');openCard();return}
+   if(!r.busy){show('#tJoin');m.textContent=r.error||'번호를 받지 못했습니다.';return}
+  }catch(e){}
+  $('#wMsg').textContent=`접속이 많아 다시 시도하는 중이에요… (${i}/10)`;
+  await sleep(600+Math.random()*700*i);
+ }
+ show('#tJoin');m.textContent='지금 접속이 많습니다. 잠시 후 다시 눌러 주세요.';
+}
+$('#bJoin').addEventListener('click',join);
+['#fName','#fTeam'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();s==='#fName'?$('#fTeam').focus():join()}}));
 function openCard(){
- const win=winners(G).includes(P.num);
- $('#mnum').textContent=P.num+'번';
- $('#res').className='res '+(win?'win':'lose');
- $('#rtitle').textContent=win?'당첨!':'꽝';
- $('#rsub').textContent=win?'축하합니다!':'다음 기회에! 함께해 주셔서 감사합니다';
- if(P.open){done=true;cv.style.opacity=0;cv.style.pointerEvents='none';after(win)}
+ $('#mnum').textContent='행운번호 '+C.no+'번';
+ $('#mwho').textContent=`${C.name} · ${C.team}`;
+ $('#res').className='res '+(C.win?'win':'lose');
+ $('#rtitle').textContent=C.win?'당첨!':'꽝';
+ $('#rsub').textContent=C.win?'축하합니다!':'다음 기회에! 함께해 주셔서 감사합니다';
+ if(C.open){done=true;cv.style.opacity=0;cv.style.pointerEvents='none';after()}
  else{done=false;$('#after').textContent='손가락으로 은박을 문질러 주세요';requestAnimationFrame(paintFoil)}
 }
-function after(win){$('#after').textContent=win?`${P.num}번 번호표를 들고 무대 앞으로 나와 주세요!`:'즐거운 송년의 밤 보내세요'}
+function after(){$('#after').textContent=C.win?'이 화면을 들고 무대 앞으로 나와 주세요!':'즐거운 송년의 밤 보내세요'}
 function paintFoil(){
  const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
  cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
@@ -339,9 +445,9 @@ function paintFoil(){
  cv.style.transition='none';cv.style.opacity=1;cv.style.pointerEvents='auto';
 }
 function reveal(){
- if(done)return;done=true;P.open=true;store.set(PK+G.code,P);
+ if(done)return;done=true;C.open=true;store.set(CK+G.code,C);
  cv.style.transition='';cv.style.opacity=0;cv.style.pointerEvents='none';
- const win=winners(G).includes(P.num);after(win);if(win)confetti();
+ after();if(C.win)confetti();
 }
 const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 function scr(a,b){ctx.globalCompositeOperation='destination-out';ctx.lineWidth=Math.max(34,cv.clientWidth*.1);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x+.01,b.y);ctx.stroke()}
@@ -367,18 +473,20 @@ function confetti(){
 
 /* ---------- 화면 전환 ---------- */
 function route(){
- const q=new URLSearchParams(location.search).get('g');
- const h=location.hash.startsWith('#g-')?location.hash:(q?'g-'+q:'');
- const isPlay=!!h;
- $('#host').hidden=isPlay;$('#player').hidden=!isPlay;
- if(isPlay){G=parse(h);drawPlayer()}else drawHost();
+ const q=new URLSearchParams(location.search),g=q.get('g'),s=q.get('s');
+ let play=false;G=null;
+ if(g){play=true;if(/^[A-Z2-9]{6}$/.test(g)&&/^[A-Za-z0-9_-]{10,200}$/.test(s||''))G={code:g,api:`https://script.google.com/macros/s/${s}/exec`}}
+ else if(location.hash==='#play'){play=true;if(H.game)G={code:H.game.code,api:H.api}}
+ $('#host').hidden=play;$('#player').hidden=!play;
+ if(play){stopPoll();drawPlayer()}else drawHost();
 }
 addEventListener('hashchange',route);
 function start(d){
  const s=d&&('game' in d)?d:store.get(HK);
- if(s&&typeof s==='object')H={game:s.game&&parse(tag(s.game))?s.game:null,base:s.base||'',shown:!!s.shown};
+ if(s&&typeof s==='object')H=Object.assign(H,s);
+ try{H.pin=H.pin||sessionStorage.getItem(HK+'-pin')||''}catch(e){}
  route();
- hot?.snapshot?.(()=>H);
+ hot?.snapshot?.(()=>({...H,pin:''}));
 }
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
