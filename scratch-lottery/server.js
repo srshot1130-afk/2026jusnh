@@ -12,8 +12,8 @@
  *
  * 동작
  * - 게임을 시작하면 서버가 1~N 번호의 배정 순서와 당첨 번호를 무작위로 정해 저장합니다.
- * - 참가자가 이름·소속을 보내면 겹치지 않는 번호를 하나씩 배정합니다(동시 접속은 잠금으로 순서 처리).
- * - 같은 휴대폰이나 같은 이름·소속으로 다시 요청하면 처음 받은 번호를 그대로 돌려줍니다.
+ * - 참가자가 이름을 보내면 겹치지 않는 번호를 하나씩 배정합니다(동시 접속은 잠금으로 순서 처리).
+ * - 같은 휴대폰에서 다시 요청하면 처음 받은 번호를 그대로 돌려줍니다. 동명이인은 서로 다른 번호를 받습니다.
  */
 const ADMIN_PIN = '0000';
 
@@ -40,7 +40,6 @@ function handle_(p) {
 
 const props_ = () => PropertiesService.getScriptProperties();
 const clean_ = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 20);
-const key_ = (name, team) => (name + '|' + team).replace(/\s/g, '').toLowerCase();
 
 function checkPin_(p) {
   if (String(p.pin || '') !== String(ADMIN_PIN)) throw new Error('진행자 비밀번호가 맞지 않습니다.');
@@ -92,30 +91,21 @@ function newGame_(p) {
 }
 
 function join_(p) {
-  const name = clean_(p.name), team = clean_(p.team), dev = String(p.dev || '').slice(0, 40);
-  if (!name || !team) return { ok: false, error: '이름과 소속을 입력해 주세요.' };
+  const name = clean_(p.name), dev = String(p.dev || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 40);
+  if (!name) return { ok: false, error: '이름을 입력해 주세요.' };
+  if (dev.length < 8) return { ok: false, error: '이 브라우저에서는 참여할 수 없습니다. 다른 브라우저로 링크를 열어 주세요.' };
   return withLock_(() => {
     const g = game_();
     if (!g || g.code !== p.code) return { ok: false, error: '지금 진행 중인 게임이 아닙니다. 카카오톡에 올라온 최신 링크로 들어와 주세요.' };
     const ps = props_();
-    const dk = dev && ps.getProperty('d:' + dev);
-    if (dk) {
-      const c = ps.getProperty('c:' + dk);
-      if (c) return Object.assign({ ok: true, again: true }, JSON.parse(c));
-    }
-    const k = key_(name, team);
-    const ex = ps.getProperty('c:' + k);
-    if (ex) {
-      if (dev) ps.setProperty('d:' + dev, k);
-      return Object.assign({ ok: true, again: true }, JSON.parse(ex));
-    }
+    const ex = ps.getProperty('c:' + dev);
+    if (ex) return Object.assign({ ok: true, again: true }, JSON.parse(ex));
     if (g.next >= g.n) return { ok: false, error: '준비한 복권이 모두 나갔습니다. 진행자에게 알려 주세요.' };
     const no = g.order[g.next];
     g.next++;
-    const c = { no, win: g.winners.indexOf(no) >= 0, name, team, t: Date.now() };
+    const c = { no, win: g.winners.indexOf(no) >= 0, name, t: Date.now() };
     const set = { game: JSON.stringify(g) };
-    set['c:' + k] = JSON.stringify(c);
-    if (dev) set['d:' + dev] = k;
+    set['c:' + dev] = JSON.stringify(c);
     ps.setProperties(set);
     return Object.assign({ ok: true }, c);
   });
@@ -129,7 +119,7 @@ function status_(p) {
   const won = list.filter(c => c.win).sort((a, b) => a.t - b.t);
   const res = { ok: true, code: g.code, n: g.n, w: g.w, joined: g.next, wonCount: won.length, extraCount: g.extra.length };
   if (p.reveal === '1') {
-    res.winners = won.map(c => ({ no: c.no, name: c.name, team: c.team }));
+    res.winners = won.map(c => ({ no: c.no, name: c.name }));
     res.extra = g.extra;
     res.unclaimed = g.winners.filter(x => !won.some(c => c.no === x)).length;
   }
@@ -144,7 +134,7 @@ function extra_(p) {
     const pool = claims_().filter(c => !c.win && !g.extra.some(x => x.no === c.no));
     if (!pool.length) return { ok: false, error: '추가로 뽑을 참가자가 없습니다.' };
     const c = pool[Math.floor(Math.random() * pool.length)];
-    const pick = { no: c.no, name: c.name, team: c.team };
+    const pick = { no: c.no, name: c.name };
     g.extra.push(pick);
     props_().setProperty('game', JSON.stringify(g));
     return { ok: true, pick };

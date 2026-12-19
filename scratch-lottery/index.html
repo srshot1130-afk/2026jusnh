@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>송년의 밤 긁는 복권</title>
-<meta name="claude:search" content="송년회·연말 행사에서 참가자 모두가 각자 휴대폰으로 동시에 하는 긁는 복권(스크래치 카드) 추첨 게임입니다. 진행자가 게임을 시작해 참가 링크를 메신저에 올리면, 참가자는 이름과 소속을 넣고 무작위 행운번호를 받아 은박을 긁습니다. 정해진 인원만 당첨되며, 진행자 화면에서 참가 현황과 당첨자를 확인합니다. 버건디 바탕에 은박 카드와 금색 당첨 화면으로 꾸몄습니다.">
+<meta name="claude:search" content="송년회·연말 행사에서 참가자 모두가 각자 휴대폰으로 동시에 하는 긁는 복권(스크래치 카드) 추첨 게임입니다. 진행자가 게임을 시작해 참가 링크를 메신저에 올리면, 참가자는 이름을 넣고 무작위 행운번호를 받아 은박을 긁습니다. 정해진 인원만 당첨되며, 진행자 화면에서 참가 현황과 당첨자를 확인합니다. 버건디 바탕에 은박 카드와 금색 당첨 화면으로 꾸몄습니다.">
 <meta property="og:title" content="송년의 밤 행운 복권">
 <meta property="og:description" content="링크를 열고 행운번호를 받아 은박을 긁어보세요! 행운의 주인공은 단 2명.">
 <meta property="og:type" content="website">
@@ -173,7 +173,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
    </div>
    <div>
     <h2>지금 모두 함께 긁어주세요</h2>
-    <div class="steps"><div>링크 열기</div><i>→</i><div>이름·소속 입력</div><i>→</i><div>은박 긁기</div></div>
+    <div class="steps"><div>링크 열기</div><i>→</i><div>이름 입력</div><i>→</i><div>은박 긁기</div></div>
     <p class="big">행운번호 <strong id="lN">100</strong>개 중 <strong id="lW">2</strong>개가 당첨입니다. 당첨되신 분은 <strong>휴대폰 화면을 들고 무대 앞으로</strong> 나와 주세요.</p>
     <div class="linkbox" id="linkTxt"></div>
     <div class="btns">
@@ -212,7 +212,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
   <div>
    <h2>진행 시 유의사항</h2>
    <p><strong>참가 인원은 실제 참석 인원에 맞춰</strong> 입력하세요. 인원을 넉넉히 잡으면 당첨 번호가 아무에게도 배정되지 않을 수 있습니다. 이때는 ‘당첨자 확인’에서 <strong>추가 당첨자 뽑기</strong>로 참가자 중 무작위로 채울 수 있습니다.</p>
-   <p>한 휴대폰, 같은 이름·소속으로는 번호를 한 번만 받습니다. 다시 들어오면 처음 받은 번호가 그대로 나옵니다.</p>
+   <p>한 휴대폰에서는 번호를 한 번만 받습니다. 다시 들어오면 처음 받은 번호가 그대로 나옵니다. 동명이인은 서로 다른 번호를 받습니다.</p>
    <p>상품은 당첨자 휴대폰 화면의 <strong>행운번호·이름</strong>과 진행자 화면의 당첨자 목록을 대조해서 지급하세요.</p>
    <p>‘새 게임’을 누르면 그동안 배정된 번호가 모두 지워집니다. 참가가 시작된 뒤에는 누르지 마세요.</p>
    <p class="note">참가자는 링크만 누르면 되고 로그인이나 앱 설치가 필요 없습니다. 링크를 올리기 전에 휴대폰 두세 대로 미리 시험해 보세요.</p>
@@ -236,11 +236,10 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
    <div class="th"><h2>행운번호 받기</h2><span>상품 지급 확인용</span></div>
    <form id="fJoin" autocomplete="off">
     <label class="wide">이름<input id="fName" type="text" maxlength="20" autocomplete="name"></label>
-    <label class="wide">소속(사무소·부서)<input id="fTeam" type="text" maxlength="20"></label>
    </form>
    <button class="btn" id="bJoin" type="button">행운번호 받기</button>
    <p class="msg" id="jMsg"></p>
-   <p class="hint">번호는 무작위로 한 번만 배정됩니다.</p>
+   <p class="hint">번호는 무작위로 휴대폰 한 대에 한 번만 배정됩니다.</p>
   </div>
 
   <div class="ticket" id="tWait" hidden>
@@ -334,7 +333,7 @@ function drawHost(){
 function drawStatus(s){
  lastStatus=s;stats(s.n,s.w,s.joined);
  if(!H.reveal||!s.winners)return;
- const li=(c,t)=>{const e=document.createElement('li');const b=document.createElement('b');b.textContent=c.no+'번';const n=document.createElement('span');n.textContent=`${c.name} (${c.team})`;e.append(b,n);if(t){const x=document.createElement('em');x.textContent=t;x.style.cssText='font-style:normal;font-size:14px;color:#9a5a63';e.append(x)}return e};
+ const li=(c,t)=>{const e=document.createElement('li');const b=document.createElement('b');b.textContent=c.no+'번';const n=document.createElement('span');n.textContent=c.name;e.append(b,n);if(t){const x=document.createElement('em');x.textContent=t;x.style.cssText='font-style:normal;font-size:14px;color:#9a5a63';e.append(x)}return e};
  $('#winList').replaceChildren(...s.winners.map(c=>li(c)));
  if(!s.winners.length)$('#winList').innerHTML='<li><span>아직 당첨된 참가자가 없습니다</span></li>';
  const full=s.joined>=s.n,left=Math.max(0,(s.unclaimed||0)-(s.extra||[]).length);
@@ -406,12 +405,12 @@ function drawPlayer(){
  show('#tJoin');
 }
 async function join(){
- const name=$('#fName').value.trim(),team=$('#fTeam').value.trim(),m=$('#jMsg');
- if(!name||!team){m.textContent='이름과 소속을 모두 입력해 주세요.';return}
+ const name=$('#fName').value.trim(),m=$('#jMsg');
+ if(!name){m.textContent='이름을 입력해 주세요.';return}
  m.textContent='';show('#tWait');$('#wMsg').textContent='행운번호를 뽑고 있어요.';
  for(let i=1;i<=10;i++){
-  try{const r=await api(G.api,{a:'join',code:G.code,name,team,dev:dev()});
-   if(r.ok){C={no:r.no,win:!!r.win,name:r.name,team:r.team,open:false};store.set(CK+G.code,C);show('#tCard');openCard();return}
+  try{const r=await api(G.api,{a:'join',code:G.code,name,dev:dev()});
+   if(r.ok){C={no:r.no,win:!!r.win,name:r.name,open:false};store.set(CK+G.code,C);show('#tCard');openCard();return}
    if(!r.busy){show('#tJoin');m.textContent=r.error||'번호를 받지 못했습니다.';return}
   }catch(e){}
   $('#wMsg').textContent=`접속이 많아 다시 시도하는 중이에요… (${i}/10)`;
@@ -420,10 +419,10 @@ async function join(){
  show('#tJoin');m.textContent='지금 접속이 많습니다. 잠시 후 다시 눌러 주세요.';
 }
 $('#bJoin').addEventListener('click',join);
-['#fName','#fTeam'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();s==='#fName'?$('#fTeam').focus():join()}}));
+$('#fName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();join()}});
 function openCard(){
  $('#mnum').textContent='행운번호 '+C.no+'번';
- $('#mwho').textContent=`${C.name} · ${C.team}`;
+ $('#mwho').textContent=C.name;
  $('#res').className='res '+(C.win?'win':'lose');
  $('#rtitle').textContent=C.win?'당첨!':'꽝';
  $('#rsub').textContent=C.win?'축하합니다!':'다음 기회에! 함께해 주셔서 감사합니다';
