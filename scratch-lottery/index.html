@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>송년의 밤 긁는 복권</title>
-<meta name="claude:search" content="송년회·연말 행사에서 참가자 모두가 각자 휴대폰으로 동시에 하는 긁는 복권(스크래치 카드) 추첨 게임입니다. 진행자 화면에서 게임을 시작하면 QR 코드가 나오고, 참가자는 QR을 찍어 자기 번호표 번호를 입력한 뒤 은박을 긁어 당첨·꽝을 확인합니다. 전체 인원 중 정해진 수만 당첨되며, 버건디 바탕에 은박 카드와 금색 당첨 화면으로 꾸몄습니다.">
+<meta name="claude:search" content="송년회·연말 행사에서 참가자 모두가 각자 휴대폰으로 동시에 하는 긁는 복권(스크래치 카드) 추첨 게임입니다. 진행자 화면에서 게임을 시작하면 메신저에 올릴 참가 링크와 QR 코드가 나오고, 참가자는 링크를 열어 자기 번호표 번호를 입력한 뒤 은박을 긁어 당첨·꽝을 확인합니다. 전체 인원 중 정해진 수만 당첨되며, 버건디 바탕에 은박 카드와 금색 당첨 화면으로 꾸몄습니다.">
+<meta property="og:title" content="송년의 밤 행운 복권">
+<meta property="og:description" content="내 번호표 번호를 넣고 은박을 긁어보세요! 행운의 주인공은 단 2명.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -38,6 +41,7 @@ header{background:var(--deep)}
 .steps i{font-style:normal;color:var(--gold);font-size:24px}
 .big{font-size:clamp(17px,2vw,20px);color:var(--mute);margin:0 0 10px}
 .big strong{color:var(--gold)}
+.linkbox{background:var(--deep);border-radius:10px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere;user-select:all;margin-bottom:4px}
 #wins{margin-top:18px;background:var(--gold);color:var(--deep);border-radius:14px;padding:16px 20px}
 #wins span{display:block;font-size:15px;font-weight:700}
 #wins b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.1}
@@ -104,7 +108,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
  <div class="wrap top">
   <div>
    <h1>송년의 밤 행운 복권</h1>
-   <p id="lead">QR을 찍고, 내 번호표 번호를 넣고, 은박을 긁어보세요</p>
+   <p id="lead">카카오톡 링크를 열고, 내 번호표 번호를 넣고, 은박을 긁어보세요</p>
   </div>
   <div class="stats">
    <div class="stat"><span>참가 인원</span><b id="sN">100명</b></div>
@@ -136,12 +140,13 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
    </div>
    <div>
     <h2>지금 모두 함께 긁어주세요</h2>
-    <div class="steps"><div>QR 찍기</div><i>→</i><div>번호표 번호 입력</div><i>→</i><div>은박 긁기</div></div>
+    <div class="steps"><div>카톡 링크 열기</div><i>→</i><div>번호표 번호 입력</div><i>→</i><div>은박 긁기</div></div>
     <p class="big">번호표 <strong id="lN">100</strong>장 중 <strong id="lW">2</strong>장이 당첨입니다. 당첨되신 분은 <strong>번호표를 들고 무대 앞으로</strong> 나와 주세요.</p>
-    <p class="big">QR이 안 찍히는 분이 있으면 ‘참가 링크 복사’로 단톡방에 링크를 올려 주세요.</p>
+    <p class="big">아래 ‘카카오톡용 링크 복사’를 눌러 카카오톡 채널 게시글에 붙여 넣으세요. 현장에서는 QR로도 들어올 수 있습니다.</p>
+    <div class="linkbox" id="linkTxt"></div>
     <div class="btns">
-     <button class="btn" id="bReveal" type="button">당첨 번호 공개</button>
-     <button class="btn o" id="bCopy" type="button">참가 링크 복사</button>
+     <button class="btn" id="bCopy" type="button">카카오톡용 링크 복사</button>
+     <button class="btn o" id="bReveal" type="button">당첨 번호 공개</button>
      <button class="btn o" id="bPreview" type="button">참가 화면 미리보기</button>
      <button class="btn o" id="bNew" type="button">새 게임</button>
     </div>
@@ -171,7 +176,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
    <p>휴대폰 한 대에서는 <strong>번호 하나만</strong> 입력할 수 있습니다. 입력 전에 번호를 다시 확인하도록 안내해 주세요.</p>
    <p>상품은 반드시 <strong>실물 번호표</strong>와 ‘당첨 번호 공개’ 화면의 번호를 대조해서 지급하세요. 다른 사람 번호를 입력해 결과를 미리 보더라도 그 번호표가 없으면 상품을 받을 수 없습니다.</p>
    <p>‘새 게임’을 누르면 코드와 당첨 번호가 바뀝니다. 이미 참가한 뒤에는 누르지 마세요.</p>
-   <p class="note">참가자 휴대폰은 인터넷만 연결되면 되고, 로그인이나 앱 설치가 필요 없습니다.</p>
+   <p class="note">참가자는 카카오톡에서 링크만 누르면 되고, 로그인이나 앱 설치가 필요 없습니다. 링크를 올리기 전에 휴대폰 한 대로 미리 열어 보세요.</p>
   </div>
  </div>
 </section>
@@ -185,7 +190,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
 
   <div class="ticket" id="tBad" hidden>
    <div class="th"><h2>입장할 수 없어요</h2><span>주소 확인</span></div>
-   <p class="hint" style="font-size:16px">진행자 화면의 QR 코드를 다시 찍거나, 단톡방에 올라온 참가 링크로 들어와 주세요.</p>
+   <p class="hint" style="font-size:16px">카카오톡 채널에 올라온 참가 링크로 다시 들어와 주세요.</p>
   </div>
 
   <div class="ticket" id="tNum" hidden>
@@ -261,8 +266,8 @@ function drawHost(){
  if(!g){$('#fB').value=H.base||defBase();stats(+$('#fN').value||100,+$('#fW').value||2);return}
  stats(g.n,g.w);
  $('#qr').innerHTML=qrSvg(joinLink());
- $('#code').textContent='게임 코드 '+g.code;
- $('#url').textContent=(H.base||defBase()).replace(/#.*$/,'');$('#copyMsg').textContent='';
+ $('#code').textContent='현장용 QR';
+ $('#url').textContent='게임 코드 '+g.code;$('#linkTxt').textContent=joinLink();$('#copyMsg').textContent='';
  $('#lN').textContent=g.n;$('#lW').textContent=g.w;
  $('#wins').hidden=!H.shown;
  if(H.shown)$('#winList').textContent=winners(g).map(x=>x+'번').join(' · ');
@@ -285,8 +290,8 @@ $('#bReveal').addEventListener('click',()=>{
  ask('당첨 번호를 화면에 공개할까요?','모든 참가자가 다 긁은 뒤에 공개하는 것을 권합니다.',()=>{H.shown=true;saveHost();drawHost()});
 });
 $('#bNew').addEventListener('click',()=>ask('새 게임을 만들까요?','게임 코드와 당첨 번호가 모두 바뀌고, 이전 QR로 참가한 결과는 무효가 됩니다. 이미 참가자가 긁기 시작했다면 누르지 마세요.',()=>{H.game=null;H.shown=false;saveHost();drawHost()}));
-const joinLink=()=>(H.base||defBase()).replace(/#.*$/,'')+'#'+tag(H.game);
-$('#bCopy').addEventListener('click',async()=>{const l=joinLink();try{await navigator.clipboard.writeText(l);$('#copyMsg').textContent='복사했습니다: '+l}catch(e){$('#copyMsg').textContent='아래 주소를 길게 눌러 복사하세요: '+l}});
+const joinLink=()=>{const b=(H.base||defBase()).replace(/[?#].*$/,'');return b+'?g='+tag(H.game).slice(2)};
+$('#bCopy').addEventListener('click',async()=>{const l=joinLink();try{await navigator.clipboard.writeText(l);$('#copyMsg').textContent='복사했습니다. 카카오톡 채널 게시글에 붙여 넣으세요.'}catch(e){$('#copyMsg').textContent='복사가 막혀 있습니다. 위 주소를 길게 눌러 복사해 주세요.'}});
 $('#bPreview').addEventListener('click',()=>{location.hash=tag(H.game)});
 
 /* ---------- 참가자 ---------- */
@@ -345,7 +350,7 @@ cv.addEventListener('pointerdown',e=>{if(done)return;drawing=true;try{cv.setPoin
 cv.addEventListener('pointermove',e=>{if(!drawing||done)return;const p=pt(e);scr(last,p);last=p;if(++moves%8===0)check()});
 const up=()=>{if(drawing){drawing=false;check()}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-$('#toHost').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',location.pathname+location.search);route()});
+$('#toHost').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',location.pathname);route()});
 
 const cf=$('#cf'),cx=cf.getContext('2d');
 function confetti(){
@@ -362,8 +367,9 @@ function confetti(){
 
 /* ---------- 화면 전환 ---------- */
 function route(){
- const h=location.hash;
- const isPlay=h.startsWith('#g-');
+ const q=new URLSearchParams(location.search).get('g');
+ const h=location.hash.startsWith('#g-')?location.hash:(q?'g-'+q:'');
+ const isPlay=!!h;
  $('#host').hidden=isPlay;$('#player').hidden=!isPlay;
  if(isPlay){G=parse(h);drawPlayer()}else drawHost();
 }
