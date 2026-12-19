@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>송년의 밤 긁는 복권</title>
+<meta name="claude:search" content="송년회·연말 행사용 온라인 긁는 복권(스크래치 카드) 추첨 게임입니다. 번호가 적힌 카드 100장 중 2장이 당첨이며, 카드를 골라 은박을 손가락이나 마우스로 긁으면 당첨·꽝이 나타납니다. 진한 버건디 바탕에 은박 카드와 금색 당첨 표시로 꾸몄고, 장수·당첨 수·문구를 바꿔 다시 섞을 수 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4a0d1c;--bg2:#5c1426;--deep:#2e0611;--ink:#fbefe4;--mute:#e3c3bd;--gold:#f2c14e;--paper:#fff7ec;--wine:#6b1428}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}
+h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:12px}
+header{background:var(--deep)}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.top p{margin:8px 0 0;color:var(--mute);font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px}
+.stat span{display:block;font-size:14px;color:var(--mute)}
+.stat b{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
+.stat b.g{color:var(--gold)}
+#winners{margin-top:14px;font-size:15px;color:var(--mute)}
+#winners strong{color:var(--gold)}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+@media(max-width:560px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.card{position:relative;aspect-ratio:4/3;border:0;border-radius:8px;cursor:pointer;font:inherit;color:#2b2f36;
+ background:linear-gradient(135deg,#a9afb8,#eef0f3 48%,#c9cdd3 52%,#8f96a0);box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.35);
+ display:grid;place-items:center;align-content:center;padding:0;transition:transform .12s}
+.card b{font-size:20px;font-weight:900;line-height:1}
+.card small{font-size:13px;font-weight:700;line-height:1.2}
+.card:hover{transform:translateY(-2px)}
+.card:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card.lost{background:var(--bg2);color:#c79a9f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.card.won{background:linear-gradient(135deg,#ffe08a,var(--gold) 55%,#d99a1e);color:var(--deep);box-shadow:0 0 0 3px #fff3c4,0 4px 16px rgba(242,193,78,.5)}
+.how{background:var(--deep)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 48px}
+.how p,.how li{color:var(--mute);margin:0 0 10px}
+.how ul{padding-left:20px;margin:0}
+.how strong{color:var(--ink)}
+.bars{margin:14px 0 6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--gold)}
+.bar i.x{background:#b46a74}
+.bar em{font-style:normal;text-align:right;color:var(--ink)}
+.note{font-size:13px;color:#c9a39f}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+input{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid #8a4352;background:var(--bg);color:var(--ink);min-height:44px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:22px;border:0;cursor:pointer;background:var(--gold);color:var(--deep)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #a35a68}
+#ans{margin-top:10px;font-weight:700;color:var(--gold)}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(20,2,8,.78);display:grid;place-items:center;padding:16px;z-index:10}
+.ov[hidden]{display:none}
+.ticket{width:min(100%,460px);background:var(--paper);color:var(--wine);border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:64px;width:22px;height:22px;border-radius:50%;background:#3a0815}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.th{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed #e2c6b8;padding-bottom:12px;margin-bottom:16px}
+.th h2{margin:0;font-size:30px}
+.th span{font-size:14px;color:#9a5a63}
+.area{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden}
+.res{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;padding:12px;gap:6px}
+.res.win{background:radial-gradient(circle at 50% 45%,#fff3c4,var(--gold) 70%,#d99a1e)}
+.res.lose{background:#efe4da}
+#rtitle{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-size:clamp(36px,11vw,56px);line-height:1.05;color:var(--wine);overflow-wrap:anywhere}
+.lose #rtitle{color:#7d6d68}
+#rsub{font-size:15px;color:#5a3a32}
+canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .5s}
+.tf{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.tf .btn.o{color:var(--wine);box-shadow:inset 0 0 0 2px #d8b3a8}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:11;width:100%;height:100%}
+.dlg{width:min(100%,400px);background:var(--paper);color:var(--wine);border-radius:14px;padding:22px}
+.dlg p{margin:0 0 16px;color:#5a3a32}
+.dlg .btn.o{color:var(--wine);box-shadow:inset 0 0 0 2px #d8b3a8}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>송년의 밤 행운 복권</h1>
+    <p id="lead">100장 중 2장 당첨 · 번호를 골라 은박을 긁어보세요</p>
+   </div>
+   <div class="stats">
+    <div class="stat"><span>남은 카드</span><b id="sLeft">100</b></div>
+    <div class="stat"><span>남은 당첨</span><b id="sWin" class="g">2</b></div>
+    <div class="stat"><span>다음 카드 당첨 확률</span><b id="sP">2.0%</b></div>
+   </div>
+  </div>
+  <div id="winners">당첨 카드: 아직 없음</div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap"><div id="grid" role="list" aria-label="복권 카드"></div></div>
+</main>
+
+<section class="band how">
+ <div class="wrap cols">
+  <div>
+   <h2>추첨 방식</h2>
+   <p><strong id="hTxt">100장 중 정확히 2장</strong>만 당첨 카드로 무작위 배치합니다(비복원 추첨). 첫 카드의 당첨 확률은 2%이고, 카드를 모두 긁으면 반드시 정해진 인원만큼 당첨자가 나옵니다.</p>
+   <p>카드마다 2% 확률로 따로 뽑으면 100명 기준 당첨자 수가 아래처럼 들쭉날쭉해져 이 방식을 쓰지 않았습니다.</p>
+   <div class="bars">
+    <div class="bar"><span>0명 당첨</span><i class="x" style="width:13%"></i><em>약 13%</em></div>
+    <div class="bar"><span>1명 당첨</span><i class="x" style="width:27%"></i><em>약 27%</em></div>
+    <div class="bar"><span>2명 당첨</span><i style="width:27%"></i><em>약 27%</em></div>
+    <div class="bar"><span>3명 이상</span><i class="x" style="width:32%"></i><em>약 32%</em></div>
+   </div>
+   <p class="note">카드 배치는 브라우저 보안 난수(crypto.getRandomValues)로 섞습니다. 긁은 기록은 이 기기·브라우저에 저장되어 새로고침해도 유지됩니다.</p>
+  </div>
+  <div>
+   <h2>진행자 설정</h2>
+   <form id="cfg" autocomplete="off">
+    <label>총 장수<input id="fN" type="number" min="2" max="300" inputmode="numeric"></label>
+    <label>당첨 장수<input id="fW" type="number" min="1" max="300" inputmode="numeric"></label>
+    <label>당첨 문구<input id="fWt" type="text" maxlength="20"></label>
+    <label>꽝 문구<input id="fLt" type="text" maxlength="20"></label>
+   </form>
+   <p class="note" style="margin-top:8px">문구는 바로 적용됩니다. 총 장수·당첨 장수는 ‘새로 섞기’를 눌러야 적용되며, 이때 긁은 기록은 모두 지워집니다.</p>
+   <div class="btns">
+    <button class="btn" id="bShuffle" type="button">새로 섞기</button>
+    <button class="btn o" id="bAns" type="button">당첨 번호 확인(진행자용)</button>
+   </div>
+   <div id="ans" hidden></div>
+  </div>
+ </div>
+</section>
+
+<div class="ov" id="ov" hidden>
+ <div class="ticket" role="dialog" aria-modal="true" aria-labelledby="mnum">
+  <div class="th"><h2 id="mnum">1번</h2><span>송년의 밤 행운 복권</span></div>
+  <div class="area">
+   <div class="res" id="res"><div id="rtitle"></div><div id="rsub"></div></div>
+   <canvas id="cv" aria-label="은박을 긁으면 결과가 나타납니다"></canvas>
+  </div>
+  <div class="tf">
+   <button class="btn o" id="bAll" type="button">한 번에 열기</button>
+   <button class="btn" id="bClose" type="button">닫기</button>
+  </div>
+ </div>
+</div>
+
+<div class="ov" id="cov" hidden>
+ <div class="dlg" role="alertdialog" aria-modal="true">
+  <p id="cmsg"></p>
+  <div class="btns"><button class="btn o" id="cNo" type="button">취소</button><button class="btn" id="cYes" type="button">확인</button></div>
+ </div>
+</div>
+
+<canvas id="cf"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='scratch-lotto-v1';
+const hot=window.claude?.hot;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S=null,cur=-1,done=false,drawing=false,last=null,moves=0;
+const cv=$('#cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+function newDeck(n,w){const d=Array.from({length:n},(_,i)=>i<w);for(let i=n-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]]}return d}
+function fresh(cfg){return{cfg,deck:newDeck(cfg.n,cfg.w),open:Array(cfg.n).fill(0),order:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function draw(){
+ const n=S.deck.length,w=S.deck.filter(Boolean).length;
+ $('#grid').innerHTML=S.deck.map((win,i)=>{const o=S.open[i];
+  return `<button class="card ${o?(win?'won':'lost'):''}" role="listitem" data-i="${i}" aria-label="${i+1}번 카드${o?(win?', 당첨':', 꽝'):''}"><b>${i+1}</b>${o?`<small>${win?'당첨':'꽝'}</small>`:''}</button>`}).join('');
+ const opened=S.open.reduce((a,b)=>a+b,0);
+ const wonIdx=S.order.filter(i=>S.deck[i]);
+ const left=n-opened,wl=w-wonIdx.length;
+ $('#sLeft').textContent=`${left}/${n}`;
+ $('#sWin').textContent=`${wl}/${w}`;
+ $('#sP').textContent=left?(wl/left*100).toFixed(1)+'%':'종료';
+ $('#winners').innerHTML=wonIdx.length?'당첨 카드: <strong>'+wonIdx.map(i=>(i+1)+'번').join(', ')+'</strong>':'당첨 카드: 아직 없음';
+ $('#lead').textContent=`${n}장 중 ${w}장 당첨 · 번호를 골라 은박을 긁어보세요`;
+ $('#hTxt').textContent=`${n}장 중 정확히 ${w}장`;
+}
+
+function fillInputs(){$('#fN').value=S.cfg.n;$('#fW').value=S.cfg.w;$('#fWt').value=S.cfg.winText;$('#fLt').value=S.cfg.loseText}
+
+function paintFoil(){
+ const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
+ cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
+ ctx.setTransform(d,0,0,d,0,0);ctx.globalCompositeOperation='source-over';
+ const g=ctx.createLinearGradient(0,0,r.width,r.height);
+ g.addColorStop(0,'#9aa1ab');g.addColorStop(.45,'#eef0f3');g.addColorStop(.55,'#d3d7dc');g.addColorStop(1,'#8f96a0');
+ ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+ ctx.fillStyle='rgba(80,86,96,.22)';ctx.font='700 15px "Noto Sans KR",sans-serif';ctx.textAlign='center';
+ for(let y=22,k=0;y<r.height+20;y+=34,k++)for(let x=(k%2)*45;x<r.width+60;x+=90)ctx.fillText('행운',x,y);
+ ctx.fillStyle='#3d424a';ctx.font='900 24px "Noto Sans KR",sans-serif';
+ ctx.fillText('여기를 긁어주세요',r.width/2,r.height/2+9);
+ cv.style.transition='none';cv.style.opacity=1;cv.style.pointerEvents='auto';
+}
+
+function openCard(i){
+ cur=i;const win=S.deck[i];
+ $('#mnum').textContent=(i+1)+'번';
+ $('#res').className='res '+(win?'win':'lose');
+ $('#rtitle').textContent=win?S.cfg.winText:S.cfg.loseText;
+ $('#rsub').textContent=win?'축하합니다! 진행자에게 이 화면을 보여주세요':'함께해 주셔서 감사합니다';
+ $('#ov').hidden=false;
+ if(S.open[i]){done=true;cv.style.opacity=0;cv.style.pointerEvents='none';$('#bAll').hidden=true}
+ else{done=false;$('#bAll').hidden=false;paintFoil()}
+ $('#bClose').focus();
+}
+function commit(){if(cur<0||S.open[cur])return;S.open[cur]=1;S.order.push(cur);save();draw()}
+function reveal(){
+ if(done)return;done=true;commit();
+ cv.style.transition='';cv.style.opacity=0;cv.style.pointerEvents='none';$('#bAll').hidden=true;
+ if(S.deck[cur])confetti();
+}
+function closeCard(){$('#ov').hidden=true;const b=document.querySelector(`.card[data-i="${cur}"]`);b&&b.focus();cur=-1}
+
+const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+function scr(a,b){ctx.globalCompositeOperation='destination-out';ctx.lineWidth=Math.max(34,cv.clientWidth*.1);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x+.01,b.y);ctx.stroke()}
+function check(){const d=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=64){t++;if(d[i]===0)c++}if(t&&c/t>.5)reveal()}
+cv.addEventListener('pointerdown',e=>{if(done)return;drawing=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}commit();last=pt(e);scr(last,last)});
+cv.addEventListener('pointermove',e=>{if(!drawing||done)return;const p=pt(e);scr(last,p);last=p;if(++moves%8===0)check()});
+const up=()=>{if(drawing){drawing=false;check()}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openCard(+b.dataset.i)});
+$('#bAll').addEventListener('click',reveal);
+$('#bClose').addEventListener('click',closeCard);
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#cov').hidden)$('#cov').hidden=true;else if(!$('#ov').hidden)closeCard()}});
+
+let onYes=null;
+function ask(msg,fn){$('#cmsg').textContent=msg;onYes=fn;$('#cov').hidden=false;$('#cYes').focus()}
+$('#cNo').addEventListener('click',()=>{$('#cov').hidden=true});
+$('#cYes').addEventListener('click',()=>{$('#cov').hidden=true;onYes&&onYes()});
+
+$('#fWt').addEventListener('input',e=>{S.cfg.winText=e.target.value||'당첨!';save()});
+$('#fLt').addEventListener('input',e=>{S.cfg.loseText=e.target.value||'꽝';save()});
+$('#fN').addEventListener('input',e=>{S.cfg.nDraft=e.target.value});
+$('#fW').addEventListener('input',e=>{S.cfg.wDraft=e.target.value});
+$('#bShuffle').addEventListener('click',()=>{
+ const n=Math.floor(+$('#fN').value),w=Math.floor(+$('#fW').value);
+ if(!(n>=2&&n<=300)){ask('총 장수는 2~300 사이로 입력해 주세요.',null);return}
+ if(!(w>=1&&w<n)){ask('당첨 장수는 1장 이상, 총 장수보다 적게 입력해 주세요.',null);return}
+ ask(`${n}장 중 ${w}장 당첨으로 카드를 새로 섞습니다. 지금까지 긁은 기록은 모두 지워집니다.`,()=>{
+  S=fresh({n,w,winText:S.cfg.winText,loseText:S.cfg.loseText});save();fillInputs();draw();$('#ans').hidden=true;
+ });
+});
+$('#bAns').addEventListener('click',()=>{
+ const a=$('#ans');if(!a.hidden){a.hidden=true;$('#bAns').textContent='당첨 번호 확인(진행자용)';return}
+ ask('참가자에게 화면이 보이지 않는지 확인해 주세요. 당첨 번호를 표시할까요?',()=>{
+  a.textContent='당첨 번호: '+S.deck.map((w,i)=>w?(i+1)+'번':'').filter(Boolean).join(', ');a.hidden=false;$('#bAns').textContent='당첨 번호 숨기기';
+ });
+});
+
+const cf=$('#cf'),cx=cf.getContext('2d');
+function confetti(){
+ if(RM)return;
+ const d=devicePixelRatio||1,W=innerWidth,H=innerHeight;cf.width=W*d;cf.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ const cols=['#f2c14e','#fff3c4','#e6394f','#ffffff','#d99a1e'];
+ const P=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[rnd(cols.length)]}));
+ const t0=performance.now();
+ const step=t=>{const k=t-t0;cx.clearRect(0,0,W,H);
+  for(const p of P){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-k/3200);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}
+  if(k<3200)requestAnimationFrame(step);else cx.clearRect(0,0,W,H)};
+ requestAnimationFrame(step);
+}
+
+function valid(s){return s&&Array.isArray(s.deck)&&Array.isArray(s.open)&&s.deck.length===s.open.length&&s.cfg}
+function start(d){
+ let s=valid(d)?d:null;
+ if(!s){try{const v=JSON.parse(localStorage.getItem(KEY));if(valid(v))s=v}catch(e){}}
+ if(!s)s=fresh({n:100,w:2,winText:'당첨!',loseText:'꽝! 다음 기회에'});
+ s.order=Array.isArray(s.order)?s.order:[];
+ S=s;fillInputs();
+ if(S.cfg.nDraft)$('#fN').value=S.cfg.nDraft;
+ if(S.cfg.wDraft)$('#fW').value=S.cfg.wDraft;
+ draw();save();
+ hot?.snapshot?.(()=>S);
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
