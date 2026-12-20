@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>송년의 밤 긁는 복권</title>
-<meta name="claude:search" content="노을빛 배경에 절제된 오프화이트 카드로 꾸민, 송년회·연말 행사에서 참가자 모두가 각자 휴대폰으로 동시에 하는 긁는 복권(스크래치 카드) 추첨 게임입니다. 진행자가 게임을 시작해 참가 링크를 메신저에 올리면, 참가자는 이름을 넣고 무작위 행운번호를 받아 복권을 긁습니다. 정해진 인원만 당첨되며, 진행자 화면에서 참가 현황과 당첨자를 확인합니다. 지는 해와 노을 그라데이션 위에 반투명 카드, 오렌지 포인트 하나만 쓴 간결한 디자인입니다.">
+<meta name="claude:search" content="노을빛 배경에 절제된 오프화이트 카드로 꾸민, 송년회·연말 행사에서 참가자 모두가 각자 휴대폰으로 동시에 하는 긁는 복권(스크래치 카드) 추첨 게임입니다. 진행자가 게임을 시작해 참가 링크를 메신저에 올리면, 참가자는 이름을 넣고 무작위 행운번호를 받아 복권을 긁습니다. 정해진 인원만 당첨되며, 진행자 화면에서 참가 현황과 당첨자를 확인합니다. 노을 그라데이션 위에 중울산농협 로고와 반투명 카드, 오렌지 포인트 하나만 쓴 간결한 디자인입니다.">
 <meta property="og:title" content="송년의 밤 행운 복권">
 <meta property="og:description" content="링크를 열고 행운번호를 받아 복권을 긁어보세요! 행운의 주인공은 단 2명.">
 <meta property="og:type" content="website">
@@ -19,8 +19,10 @@ html,body{margin:0}
 body{color:var(--ink);font:16px/1.6 var(--font);letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased;
  background:#f0a183}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#fbe6d3 0%,#f7cba8 24%,#f0a183 48%,#c77f8e 68%,#76608a 86%,#3d3a62 100%)}
-#sun{position:absolute;left:50%;bottom:calc(min(72vmin,560px)*-.42);width:min(72vmin,560px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);
- background:radial-gradient(circle at 50% 38%,#ffe2b4 0,#f8a85f 42%,#e2571e 78%);opacity:.92}
+.brand{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(252,248,243,.72);border:1px solid rgba(255,255,255,.7);
+ -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.brand img{width:22px;height:auto;display:block}
+.pl .brand{margin-inline:auto;display:flex;width:max-content;margin-bottom:12px}
 #host,#player{position:relative;z-index:1}
 .band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1200px;margin:0 auto}
@@ -144,13 +146,14 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
 </style>
 </head>
 <body>
-<div id="sky" aria-hidden="true"><div id="sun"></div></div>
+<div id="sky" aria-hidden="true"></div>
 
 <!-- 진행자 화면 -->
 <div id="host">
 <header class="band">
  <div class="wrap top">
   <div>
+   <div class="brand"><img src="nh-symbol.png" alt="" width="22" height="27">중울산농협</div>
    <h1>송년의 밤 행운 복권<span class="demo" id="demoTag" hidden>연습 모드</span></h1>
    <p>카카오톡 링크를 열고, 행운번호를 받아, 복권을 긁어보세요</p>
   </div>
@@ -251,6 +254,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
 <!-- 참가자 화면 -->
 <div id="player" class="pl" hidden>
  <div>
+  <div class="brand"><img src="nh-symbol.png" alt="" width="22" height="27">중울산농협</div>
   <h1>송년의 밤 행운 복권</h1>
   <p class="sub" id="pSub">행운의 주인공을 찾습니다</p>
 
