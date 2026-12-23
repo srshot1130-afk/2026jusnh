@@ -24,6 +24,7 @@ body{color:var(--ink);font:16px/1.6 var(--font);letter-spacing:-.01em;word-break
 .bar0 img{display:block;width:auto;height:clamp(40px,4vw,50px);max-width:1200px}
 @media(min-width:1334px){.bar0{padding-inline:calc((100% - 1200px)/2)}}
 #host,#player{position:relative;z-index:1}
+header.band{padding-bottom:0}
 .band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1200px;margin:0 auto}
 [hidden]{display:none!important}
@@ -102,6 +103,21 @@ input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--orange)}
 a{color:var(--ink)}
 .demo{display:inline-block;color:var(--orange);font-size:13px;font-weight:600;letter-spacing:0;border-radius:4px;padding:3px 8px;margin-left:12px;vertical-align:middle;box-shadow:inset 0 0 0 1px var(--orange)}
 .led{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--signal);margin-right:10px;vertical-align:.12em}
+/* 비전 슬로건: 한 구절씩 강조하다가 마지막에 다 같이 */
+.vision{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:26px 0 0;font-size:clamp(18px,2.3vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.vision b{font-size:.62em;font-weight:700;letter-spacing:.02em;margin-right:8px}
+.vision span{position:relative;z-index:0;white-space:nowrap;padding:.22em .5em .26em;animation:v-hop 9s infinite both}
+.vision span::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;background:var(--paper);box-shadow:var(--shadow);transform:scaleX(0);transform-origin:left;animation:v1 9s cubic-bezier(.3,0,.2,1) infinite both}
+.vision span:nth-of-type(2)::before{animation-name:v2}
+.vision span:nth-of-type(3)::before{animation-name:v3}
+.vision span:nth-of-type(1){margin-left:-.1em}
+@keyframes v1{0%{transform:scaleX(0)}5%,22%{transform:scaleX(1);opacity:1}25%{transform:scaleX(1);opacity:0}26%{transform:scaleX(0);opacity:0}70%{transform:scaleX(0);opacity:1}75%,95%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes v2{0%,24%{transform:scaleX(0)}29%,46%{transform:scaleX(1);opacity:1}49%{transform:scaleX(1);opacity:0}50%{transform:scaleX(0);opacity:0}70%{transform:scaleX(0);opacity:1}75%,95%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes v3{0%,48%{transform:scaleX(0)}53%,95%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes v-hop{0%,76%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.3,1)}79%{transform:translateY(-.42em);animation-timing-function:cubic-bezier(.6,0,.8,.4)}82%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.3,1)}84%{transform:translateY(-.16em);animation-timing-function:cubic-bezier(.6,0,.8,.4)}86%,100%{transform:none}}
+.pl .vision{justify-content:center;gap:4px 2px;margin-top:24px;font-size:clamp(15px,4.4vw,18px)}
+.pl .vision b{flex-basis:100%;margin:0 0 8px;text-align:center;font-size:13px}
+.pl .vision span,.pl .vision span::before{animation-iteration-count:4}
 /* participant */
 .pl{min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px);display:grid;place-items:center;padding:28px max(16px,4vw)}
 .pl>div{width:min(100%,420px)}
@@ -114,12 +130,14 @@ a{color:var(--ink)}
 .ticket.nope{animation:wob .5s ease}
 @keyframes wob{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 .th{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 2px 14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
-.th h2{margin:0;font-size:24px}
+.th h2{margin:0;font-size:clamp(21px,6.2vw,24px);white-space:nowrap}
 .th span{font-size:14px;font-weight:600;color:var(--sub);text-align:right}
 .ticket label{font-size:14px}
 .ticket input{font-size:20px;font-weight:600;min-height:56px;text-align:center}
 .ticket .btn{width:100%;min-height:56px;font-size:17px;margin-top:14px}
 .ticket .msg{text-align:center}
+.ticket .msg:empty{display:none}
+@media(max-height:700px){.pl{padding-block:18px}.pl .vision{margin-top:18px}}
 .ticket .hint{color:var(--sub);font-size:14px;margin:12px 0 0;text-align:center}
 .slot{margin:4px auto 6px;width:min(100%,250px);height:118px;border-radius:8px;background:#2a2623;display:grid;place-items:center;overflow:hidden}
 .slot b{font-weight:600;letter-spacing:-.04em;font-size:72px;line-height:1;color:#f7b267;font-variant-numeric:tabular-nums}
@@ -148,7 +166,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
 @keyframes fade{from{opacity:0;transform:scale(.97)}}
 .dlg p{margin:0 0 6px;font-size:17px;font-weight:600}
 .dlg .btn{flex:1}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -169,6 +187,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
    <div class="stat"><span>1인당 당첨 확률</span><b id="sP">2.0%</b></div>
   </div>
  </div>
+ <div class="wrap"><p class="vision"><b>VISION 2030</b><span>농업인과 함께!</span><span>지역사회와 함께!</span><span>우리 함께 다 같이!</span></p></div>
 </header>
 
 <main class="band">
@@ -291,6 +310,8 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cur
    </div>
    <p class="after" id="after">손가락으로 복권을 문질러 주세요</p>
   </div>
+
+  <p class="vision"><b>VISION 2030</b><span>농업인과 함께!</span><span>지역사회와 함께!</span><span>우리 함께 다 같이!</span></p>
 
   <a class="back" id="toHost" href="#" hidden>진행자 화면으로 돌아가기</a>
  </div>
